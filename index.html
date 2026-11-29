@@ -80,7 +80,7 @@
 					<div onclick="abrirFormularioPublicar()">
 						<div id="btnNavPublicar" class="blz-nav-btn blz-publish-btn js-menu-toggle">
 							<span class="blz-plus-circle">+</span>
-							<span>Crear Anuncio</span>
+							<span>Agregar Anuncio</span>
 						</div>
 					</div>
 					<div class="blz-footer-links">
@@ -232,7 +232,8 @@
 								<input type="text" id="miniTitulo" maxlength="60" placeholder="Título de tu anuncio">
 							</div>
 							<div class="blz-field blz-textarea-box">
-								<textarea id="miniDescripcion" maxlength="350" placeholder="Descripción de tu anuncio"></textarea>
+								<textarea id="miniDescripcion" maxlength="350"
+									placeholder="Descripción de tu anuncio"></textarea>
 								<div class="blz-counter"><span id="countDescripcion">350</span></div>
 							</div>
 							<div class="blz-field">
@@ -249,23 +250,39 @@
 								<i class="bi bi-qr-code-scan"></i> Pagos con <strong>Yape</strong>
 							</span>
 						</div>
-						<div class="blz-duration-options" id="grupoDuracion">
-							<button type="button" class="blz-dur-btn" data-dias="15" data-precio="5">25 días · S/
-								5</button>
-							<button type="button" class="blz-dur-btn" data-dias="30" data-precio="10">60 días · S/
-								10</button>
-							<button type="button" class="blz-dur-btn active" data-dias="90" data-precio="20">
+						<div class="blz-duration-options">
+							<!-- Botón horizontal superior de prueba gratuita -->
+							<button type="button" class="blz-dur-btn blz-dur-free active" data-dias="7" data-precio="0">
+								🎉 7 días · GRATIS (Por lanzamiento)
+							</button>
+							<button type="button" class="blz-dur-btn" data-dias="15" data-precio="5">
+								30 días · S/ 5
+							</button>
+							<button type="button" class="blz-dur-btn" data-dias="30" data-precio="10">
+								60 días · S/ 10
+							</button>
+							<button type="button" class="blz-dur-btn" data-dias="90" data-precio="20">
 								<span class="blz-rec-tag">RECOMENDADO</span>
 								150 días · S/ 20
 							</button>
-							<button type="button" class="blz-dur-btn" data-dias="213" data-precio="35">300 días · S/
-								35</button>
+							<button type="button" class="blz-dur-btn" data-dias="213" data-precio="35">
+								300 días · S/ 35
+							</button>
 						</div>
+
 					</div>
 
 					<!-- Honeypot anti-bots -->
 					<input type="text" id="gonzalo" name="website" autocomplete="off" tabindex="-1"
 						class="blz-honeypot">
+
+					<p style="font-size: 13px; color: #444; margin: 10px 0;">
+						✌️ <b>¿Qué sigue?</b> Presiona <b>ENVIAR</b> y manda el mensaje que saldrá en tu WhatsApp. 
+						<b>Ahí mismo lo aprobamos</b>.<br><br>
+						✌️ <b>¿Es gratis?</b> 
+						<b>Sí</b>, por 7 días. Si elegiste 30 días a más, <b>envía tu pantallazo de Yape.</b>
+					</p>
+
 
 					<button type="button" id="btnPublicarMini" class="blz-btn-publicar">
 						ENVIAR
@@ -301,7 +318,8 @@
 						<!-- TÍTULO -->
 						<p data-aos="fade-right" data-aos-once="true" data-aos-delay="1100"
 							class="titulo-hero text-5xl font-bold leading-tight text-darken">
-							<span class="text-yellow-500">Olvida los carteles de la calle,</span> todo está en tu pantalla
+							<span class="text-yellow-500">Olvida los carteles de la calle,</span> encuentra servicios o
+							publica aquí
 						</p>
 					</div>
 

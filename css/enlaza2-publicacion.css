@@ -886,6 +886,23 @@
 #menu-formulario .blz-photo-menu.is-open {
   display: block !important;
 }
+
+.blz-dur-free {
+  grid-column: 1 / -1; /* Hace que ocupe todo el ancho si usas CSS Grid */
+  width: 100%;         /* Hace que ocupe todo el ancho si usas Flexbox */
+  background-color: #e8f8f0;
+  border: 2px solid #00A362;
+  color: #006b40;
+  font-weight: bold;
+  padding: 12px;
+  margin-bottom: 6px;
+}
+
+.blz-dur-free.active {
+  background-color: #00A362;
+  color: #ffffff;
+}
+
 @media (max-width: 560px) {
   #menu-formulario #previewFoto { border-radius: 14px 14px 0 0 !important; }
 }

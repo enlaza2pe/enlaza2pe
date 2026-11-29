@@ -79,7 +79,7 @@ const IMAGEN_EN_BLANCO = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEA
       const tarjeta = tarjetaDe(dur);
       tarjeta.querySelectorAll('.blz-dur-btn').forEach((b) => b.classList.toggle('active', b === dur));
       const precioSpan = tarjeta.querySelector('#precioBoton');
-      if (precioSpan) precioSpan.textContent = dur.dataset.precio;
+      if (precioSpan) {precioSpan.textContent = dur.dataset.precio === '0' ? 'Gratis' : `S/ ${dur.dataset.precio}`;}
       return;
     }
 
