@@ -106,9 +106,8 @@
   {
     "idanuncio": "a_1793915838_0105",
     "subcategory": [
-      "Albañil",
-      "Servicios para el Hogar",
-      "Servicios Profesionales"
+      "Arquitecto",
+      "Ingeniero"
     ],
     "keywords": "constructora curve arquitectura ingenieria acabados interiorismo construccion remodelacion ampliacion drywall melamina pintura gasfiteria electricidad jiron miguel grau cdra 4 carmen de la legua reynoso cdlr",
     "boton": "WHATSAPP",
@@ -128,5 +127,29 @@
     "plan": "3meses",
     "fvencimiento": "14/12/2026",
     "_evidencia_legal": "anuncio fisico banner unificado constructora curve 14/11/2026 contacto_939885086.jpg"
-  }
+  },
+
+  {
+ "idanuncio": "a_1793915838_0078",
+ "subcategory": "Consejería",
+ "keywords": "pastor josue colona consejero matrimonial parejas terapia familiar orientacion espiritual hogar comunicacion conflictos",
+ "boton": "WHATSAPP",
+ "contacto": "930533980",
+ "ubicado_en": "CDLR",
+ "featured": true,
+ "titulo": "<strong style='color: #d35400;'>Pastor Josué Colona - Consejero Matrimonial y de Parejas</strong>",
+ "descripcion": "Consejería matrimonial y de parejas. Orientación, escucha activa y apoyo para fortalecer la comunicación y armonía en tu hogar.",
+ "thumbnail": [
+  "https://res.cloudinary.com/jvk9um7t/image/upload/w_400/v1796010973/image_6f09fdb0.jpg"
+ ],
+ "imagenes": [
+  "https://res.cloudinary.com/jvk9um7t/image/upload/v1796010973/image_6f09fdb0.jpg"
+ ],
+ "tipoanuncio": 1,
+ "creado": "29/11/2026",
+ "plan": "3meses",
+ "fvencimiento": "29/12/2026",
+ "_evidencia_legal": "anuncio consejeria matrimonial pastor josue colona 29/11/2026 contacto_930533980.jpg"
+}
+
 ]
