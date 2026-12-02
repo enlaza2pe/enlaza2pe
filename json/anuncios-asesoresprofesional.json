@@ -1,107 +1,69 @@
 [
   {
-    "_idanuncio": 13,
-    "_subcategory": "Soldador",
-    "_keywords": "soldador construccion metalica metal acero rejas puertas escaleras estructuras soldadura cesar paulo",
-    "_boton": "VER PÁGINA",
-    "_web": "https://slaverfrancois.github.io/blazarsystem-enlaza2pe-users/cesar-paulo-construcciones-metalicas.html",
-    "_featured": false,
-    "_titulo": "<strong style='color: #007bff;'>Construcciones Metálicas — César Paulo</strong>",
-    "_descripcion": "Fabricación de rejas, puertas metálicas, escaleras y estructuras de acero con soldadura de calidad. <strong style='color:red;'>Precio a consultar</strong> — Contacto: <a href='tel:+549938887289'>+54 9 938 887 289</a>",
-    "_imagenes": [
-      "img/id13/foto1.jpg"
-    ],
-    "_tipoanuncio": 1,
-    "_creado": "17/08/2026",
-    "_fvencimiento": "27/08/2026"
-  },
-  {
-    "idanuncio": "a_1793915838_0002",
-    "subcategory": "Profesores",
-    "keywords": "clases matematicas fisica rm razonamiento matematico uni preuniversitario profe marlon profesor docente tareas",
+    "idanuncio": "a_1796084400_0079",
+    "subcategory": "Profesores Particulares",
+    "keywords": "teacher abraham clases ingles primaria niños refuerzo escolar libro ingles hojas trabajo canciones juegos aprendizaje clase demo gratis",
     "boton": "WHATSAPP",
-    "contacto": "916665706",
+    "contacto": "934805470",
     "ubicado_en": "CDLR",
     "featured": true,
-    "titulo": "<strong style='color: #1a5694;'>Clases de Matemáticas, Física y RM - Profe Marlon</strong>",
-    "descripcion": "Dicto clases nivel UNI y Preuniversitario. Método exclusivo. Preparación para exámenes. Contacto secundario: 910646018.",
+    "titulo": "<strong style='color: #d35400;'>Teacher Abraham - Clases de Inglés para Primaria (1 Clase Demo Gratis)</strong>",
+    "descripcion": "Clases dinámicas de inglés para nivel primaria con libro incluido, canciones, juegos interactivos y refuerzo escolar. ¡1 Clase Demo Gratis!",
     "thumbnail": [
-      "https://i.ibb.co/cc7mN220/image-207e6996.jpg"
+      "https://res.cloudinary.com/jvk9um7t/image/upload/w_400/v1796077297/WhatsApp_Image_2026-11-30_at_1.21.52_PM.jpg"
     ],
     "imagenes": [
-      "https://i.ibb.co/PZfS511K/image-207e6996.jpg"
+      "https://res.cloudinary.com/jvk9um7t/image/upload/v1796077297/WhatsApp_Image_2026-11-30_at_1.21.52_PM.jpg"
     ],
     "tipoanuncio": 1,
-    "creado": "6/11/2026",
+    "creado": "30/11/2026",
     "plan": "3meses",
-    "fvencimiento": "6/12/2026",
-    "_evidencia_legal": "anuncio fisico afiche de clases 06/11/2026 profe_marlon.jpg"
+    "fvencimiento": "28/02/2027",
+    "_evidencia_legal": "anuncio clases ingles primaria teacher abraham 30/11/2026 contacto_934805470.jpg"
   },
   {
-    "idanuncio": "a_1793915838_0091",
-    "subcategory": "Abogados",
-    "keywords": "estudio juridico benites ayvar abogados asociados asesoria legal tramites av 1ro de mayo carmen de la legua reynoso cdlr",
+    "idanuncio": "a_1796084400_0079",
+    "subcategory": "Profesores Particulares",
+    "keywords": "teacher abraham clases ingles primaria niños refuerzo escolar libro ingles hojas trabajo canciones juegos aprendizaje clase demo gratis",
     "boton": "WHATSAPP",
-    "contacto": "999975047",
+    "contacto": "934805470",
     "ubicado_en": "CDLR",
     "featured": true,
-    "titulo": "<strong style='color: #1a5694;'>Estudio Jurídico Benites Ayvar - Abogados Asociados</strong>",
-    "descripcion": "Estudio jurídico brinda servicios de asesoría y patrocinio legal mediante atención previa cita. Ubicado en Av. 1ro de Mayo cdra 2, Reynoso.",
+    "titulo": "<strong style='color: #d35400;'>Teacher Abraham - Clases de Inglés para Primaria (1 Clase Demo Gratis)</strong>",
+    "descripcion": "Clases dinámicas de inglés para nivel primaria con libro incluido, canciones, juegos interactivos y refuerzo escolar. ¡1 Clase Demo Gratis!",    
     "thumbnail": [
-      "https://i.ibb.co/99m7KZQP/image-191ed8f.jpg"
+      "https://res.cloudinary.com/jvk9um7t/image/upload/w_400/v1796077297/WhatsApp_Image_2026-11-30_at_1.21.56_PM.jpg"
     ],
     "imagenes": [
-      "https://i.ibb.co/XZfq0YcH/image-191ed8f.jpg"
+      "https://res.cloudinary.com/jvk9um7t/image/upload/v1796077297/WhatsApp_Image_2026-11-30_at_1.21.56_PM.jpg"
     ],
     "tipoanuncio": 1,
-    "creado": "13/11/2026",
+    "creado": "30/11/2026",
     "plan": "3meses",
-    "fvencimiento": "13/12/2026",
-    "_evidencia_legal": "anuncio fisico letrero estudio juridico benites ayvar 13/11/2026 contacto_999975047.jpg"
+    "fvencimiento": "28/02/2027",
+    "_evidencia_legal": "anuncio clases ingles primaria teacher abraham 30/11/2026 contacto_934805470.jpg"
   },
   {
-    "idanuncio": "a_1793915838_0097",
-    "subcategory": "Profesores",
-    "keywords": "asesoria matematica primaria secundaria pre clases particulares a domicilio preparacion examenes practicas solucion de tareas av manco capac 328 carmen de la legua reynoso cdlr",
+    "idanuncio": "a_1793915838_0078",
+    "subcategory": "Consejería",
+    "keywords": "pastor josue colona consejero matrimonial parejas terapia familiar orientacion espiritual hogar comunicacion conflictos",
     "boton": "WHATSAPP",
-    "contacto": "943436661",
+    "contacto": "930533980",
     "ubicado_en": "CDLR",
     "featured": true,
-    "titulo": "<strong style='color: #c0392b;'>Asesoría Matemática - Primaria, Secundaria y Pre Universitaria</strong>",
-    "descripcion": "Ofrece clases particulares a domicilio, preparación para exámenes y prácticas, y solución de tareas con amplia experiencia. Av Manco Cápac cdra 3, Reynoso.",
+    "titulo": "<strong style='color: #d35400;'>Pastor Josué Colona - Consejero Matrimonial y de Parejas</strong>",
+    "descripcion": "Consejería matrimonial y de parejas. Orientación, escucha activa y apoyo para fortalecer la comunicación y armonía en tu hogar.",
     "thumbnail": [
-      "https://i.ibb.co/v4y63MqY/image-5252ac53.jpg"
+      "https://res.cloudinary.com/jvk9um7t/image/upload/w_400/v1796010973/image_6f09fdb0.jpg"
     ],
     "imagenes": [
-      "https://i.ibb.co/LdjXxsR5/image-5252ac53.jpg"
+      "https://res.cloudinary.com/jvk9um7t/image/upload/v1796010973/image_6f09fdb0.jpg"
     ],
     "tipoanuncio": 1,
-    "creado": "14/11/2026",
+    "creado": "29/11/2026",
     "plan": "3meses",
-    "fvencimiento": "14/12/2026",
-    "_evidencia_legal": "anuncio fisico volante asesoria matematica 14/11/2026 contacto_943436661.jpg"
-  },
-  {
-    "idanuncio": "a_1793915838_0104",
-    "subcategory": "Profesores",
-    "keywords": "clases pre universitarias matematicas desde cero prof humbert asesorias diarias resolucion de separatas escolar pre basico repaso uni catolica pucp u lima agraria san marcos utec usmp upc cdlr",
-    "boton": "WHATSAPP",
-    "contacto": "916665706",
-    "ubicado_en": "CDLR",
-    "featured": true,
-    "titulo": "<strong style='color: #1a5694;'>Clases Pre Universitarias - Matemáticas desde Cero (Prof. Humbert)</strong>",
-    "descripcion": "Clases presenciales de matemáticas desde cero. Con horarios a escoger. Asesorías diarias, resolución de separatas y enseñanza por niveles para escolar, pre-básico y repaso, orientado a la preparación para UNI, Católica (PUCP), U. de Lima, Agraria, San Marcos, UTEC, USMP y UPC. Tlf aux 910 646 018.",
-    "thumbnail": [
-      "https://i.ibb.co/mF9Gshfh/image-e8872776.jpg"
-    ],
-    "imagenes": [
-      "https://i.ibb.co/yB6XTgHg/image-e8872776.jpg"
-    ],
-    "tipoanuncio": 1,
-    "creado": "14/11/2026",
-    "plan": "3meses",
-    "fvencimiento": "14/12/2026",
-    "_evidencia_legal": "anuncio fisico volante clases pre universitarias prof humbert 14/11/2026 contacto_916665706.jpg"
+    "fvencimiento": "29/12/2026",
+    "_evidencia_legal": "anuncio consejeria matrimonial pastor josue colona 29/11/2026 contacto_930533980.jpg"
   },
   {
     "idanuncio": "a_1793915838_0105",
@@ -128,28 +90,92 @@
     "fvencimiento": "14/12/2026",
     "_evidencia_legal": "anuncio fisico banner unificado constructora curve 14/11/2026 contacto_939885086.jpg"
   },
-
   {
- "idanuncio": "a_1793915838_0078",
- "subcategory": "Consejería",
- "keywords": "pastor josue colona consejero matrimonial parejas terapia familiar orientacion espiritual hogar comunicacion conflictos",
- "boton": "WHATSAPP",
- "contacto": "930533980",
- "ubicado_en": "CDLR",
- "featured": true,
- "titulo": "<strong style='color: #d35400;'>Pastor Josué Colona - Consejero Matrimonial y de Parejas</strong>",
- "descripcion": "Consejería matrimonial y de parejas. Orientación, escucha activa y apoyo para fortalecer la comunicación y armonía en tu hogar.",
- "thumbnail": [
-  "https://res.cloudinary.com/jvk9um7t/image/upload/w_400/v1796010973/image_6f09fdb0.jpg"
- ],
- "imagenes": [
-  "https://res.cloudinary.com/jvk9um7t/image/upload/v1796010973/image_6f09fdb0.jpg"
- ],
- "tipoanuncio": 1,
- "creado": "29/11/2026",
- "plan": "3meses",
- "fvencimiento": "29/12/2026",
- "_evidencia_legal": "anuncio consejeria matrimonial pastor josue colona 29/11/2026 contacto_930533980.jpg"
-}
-
+    "idanuncio": "a_1793915838_0091",
+    "subcategory": "Abogados",
+    "keywords": "estudio juridico benites ayvar abogados asociados asesoria legal tramites av 1ro de mayo carmen de la legua reynoso cdlr",
+    "boton": "WHATSAPP",
+    "contacto": "999975047",
+    "ubicado_en": "CDLR",
+    "featured": true,
+    "titulo": "<strong style='color: #1a5694;'>Estudio Jurídico Benites Ayvar - Abogados Asociados</strong>",
+    "descripcion": "Estudio jurídico brinda servicios de asesoría y patrocinio legal mediante atención previa cita. Ubicado en Av. 1ro de Mayo cdra 2, Reynoso.",
+    "thumbnail": [
+      "https://i.ibb.co/99m7KZQP/image-191ed8f.jpg"
+    ],
+    "imagenes": [
+      "https://i.ibb.co/XZfq0YcH/image-191ed8f.jpg"
+    ],
+    "tipoanuncio": 1,
+    "creado": "13/11/2026",
+    "plan": "3meses",
+    "fvencimiento": "13/12/2026",
+    "_evidencia_legal": "anuncio fisico letrero estudio juridico benites ayvar 13/11/2026 contacto_999975047.jpg"
+  },
+  {
+    "idanuncio": "a_1793915838_0002",
+    "subcategory": "Profesores Particulares",
+    "keywords": "clases matematicas fisica rm razonamiento matematico uni preuniversitario profe marlon profesor docente tareas",
+    "boton": "WHATSAPP",
+    "contacto": "916665706",
+    "ubicado_en": "CDLR",
+    "featured": true,
+    "titulo": "<strong style='color: #1a5694;'>Clases de Matemáticas, Física y RM - Profe Marlon</strong>",
+    "descripcion": "Dicto clases nivel UNI y Preuniversitario. Método exclusivo. Preparación para exámenes. Contacto secundario: 910646018.",
+    "thumbnail": [
+      "https://i.ibb.co/cc7mN220/image-207e6996.jpg"
+    ],
+    "imagenes": [
+      "https://i.ibb.co/PZfS511K/image-207e6996.jpg"
+    ],
+    "tipoanuncio": 1,
+    "creado": "6/11/2026",
+    "plan": "3meses",
+    "fvencimiento": "6/12/2026",
+    "_evidencia_legal": "anuncio fisico afiche de clases 06/11/2026 profe_marlon.jpg"
+  },
+  {
+    "idanuncio": "a_1793915838_0097",
+    "subcategory": "Profesores Particulares",
+    "keywords": "asesoria matematica primaria secundaria pre clases particulares a domicilio preparacion examenes practicas solucion de tareas av manco capac 328 carmen de la legua reynoso cdlr",
+    "boton": "WHATSAPP",
+    "contacto": "943436661",
+    "ubicado_en": "CDLR",
+    "featured": true,
+    "titulo": "<strong style='color: #c0392b;'>Asesoría Matemática - Primaria, Secundaria y Pre Universitaria</strong>",
+    "descripcion": "Ofrece clases particulares a domicilio, preparación para exámenes y prácticas, y solución de tareas con amplia experiencia. Av Manco Cápac cdra 3, Reynoso.",
+    "thumbnail": [
+      "https://i.ibb.co/v4y63MqY/image-5252ac53.jpg"
+    ],
+    "imagenes": [
+      "https://i.ibb.co/LdjXxsR5/image-5252ac53.jpg"
+    ],
+    "tipoanuncio": 1,
+    "creado": "14/11/2026",
+    "plan": "3meses",
+    "fvencimiento": "14/12/2026",
+    "_evidencia_legal": "anuncio fisico volante asesoria matematica 14/11/2026 contacto_943436661.jpg"
+  },
+  {
+    "idanuncio": "a_1793915838_0104",
+    "subcategory": "Profesores Particulares",
+    "keywords": "clases pre universitarias matematicas desde cero prof humbert asesorias diarias resolucion de separatas escolar pre basico repaso uni catolica pucp u lima agraria san marcos utec usmp upc cdlr",
+    "boton": "WHATSAPP",
+    "contacto": "916665706",
+    "ubicado_en": "CDLR",
+    "featured": true,
+    "titulo": "<strong style='color: #1a5694;'>Clases Pre Universitarias - Matemáticas desde Cero (Prof. Humbert)</strong>",
+    "descripcion": "Clases presenciales de matemáticas desde cero. Con horarios a escoger. Asesorías diarias, resolución de separatas y enseñanza por niveles para escolar, pre-básico y repaso, orientado a la preparación para UNI, Católica (PUCP), U. de Lima, Agraria, San Marcos, UTEC, USMP y UPC. Tlf aux 910 646 018.",
+    "thumbnail": [
+      "https://i.ibb.co/mF9Gshfh/image-e8872776.jpg"
+    ],
+    "imagenes": [
+      "https://i.ibb.co/yB6XTgHg/image-e8872776.jpg"
+    ],
+    "tipoanuncio": 1,
+    "creado": "14/11/2026",
+    "plan": "3meses",
+    "fvencimiento": "14/12/2026",
+    "_evidencia_legal": "anuncio fisico volante clases pre universitarias prof humbert 14/11/2026 contacto_916665706.jpg"
+  }
 ]

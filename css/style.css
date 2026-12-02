@@ -2325,16 +2325,23 @@ textarea.form-control {
 }
 
 .site-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-  background: transparent;
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(0, 0, 0, .05);
-  padding: 5px 0px 5px;
+		position: fixed;
+		bottom: 20px;
+		right: 20px;
+		left: auto;
+		transform: none;
+		width: auto;
+		height: auto;
+		padding: 0;
+		margin: 0;
+		background: transparent;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		border: none;
+		box-shadow: none;
+		z-index: 1000;
 }
+
 
 .site-nav h1,
 .site-nav .h1 {
@@ -4137,7 +4144,7 @@ textarea {
 
 /* ===== CONTENEDOR OVERLAY (FONDO OSCURO) ===== */
 .blz-terms-overlay {
-  position: fixed;
+  /*position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -4147,12 +4154,20 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
+  z-index: 9999;*/
+  	position: fixed;
+	inset: 0; /* equivale a top: 0; right: 0; bottom: 0; left: 0; */
+	z-index: 99999 !important;
+	background: rgba(0, 0, 0, 0.65);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
 }
 
 /* ===== CAJA PRINCIPAL ===== */
 .blz-terms-modal {
-  width: 90%;
+  /*width: 90%;
   max-width: 800px;
   max-height: 85vh;
   background: #ffffff;
@@ -4161,17 +4176,35 @@ textarea {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;*/
+  	position: relative;
+	z-index: 100000;
+	width: 100%;
+	max-width: 680px;
+	max-height: 85vh; /* Deja aire arriba y abajo en móvil y desktop */
+	background: #ffffff;
+	border-radius: 14px;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 /* ===== HEADER ===== */
 .blz-terms-header {
-  padding: 16px 20px;
+  /*padding: 16px 20px;
   background: #0f172a;
   color: #ffffff;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: center;*/
+  	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 18px;
+	background: #f8f9fa;
+	border-bottom: 1px solid #e5e7eb;
+	flex-shrink: 0;
 }
 
 .blz-terms-title {
@@ -4183,12 +4216,22 @@ textarea {
 
 /* ===== BOTÓN CERRAR ===== */
 .blz-terms-close {
-  cursor: pointer;
+  /*cursor: pointer;
   font-size: 20px;
   font-weight: bold;
   color: #ffffff;
   opacity: 0.8;
-  transition: 0.2s;
+  transition: 0.2s;*/
+  	width: 32px;
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: #e5e7eb;
+	color: #111;
+	font-weight: bold;
+	cursor: pointer;
 }
 
 .blz-terms-close:hover {
@@ -4198,11 +4241,15 @@ textarea {
 
 /* ===== CONTENIDO SCROLL ===== */
 .blz-terms-body {
-  padding: 22px 26px;
+  /*padding: 22px 26px;
   overflow-y: auto;
   line-height: 1.65;
   color: #334155;
-  font-size: 14.5px;
+  font-size: 14.5px;*/
+
+  	padding: 18px;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
 }
 
 /* SCROLL BONITO */
@@ -4315,26 +4362,6 @@ textarea {
 }
 
 .blz-form-link a:hover {
-  text-decoration: underline;
-}
-
-/*footer*/
-
-.blz-footer-links {
-  margin: 8px 0;
-  font-size: 13.5px;
-}
-
-.blz-footer-links a {
-  color: #d9dee4;
-  text-decoration: none;
-  margin: 0 6px;
-  transition: 0.2s;
-  text-decoration: underline;
-}
-
-.blz-footer-links a:hover {
-  color: #2563eb;
   text-decoration: underline;
 }
 
@@ -5288,12 +5315,16 @@ CONTENEDOR ACCIONES
   width: 100%;
 }
 
-.blz-nav-buttons {
-  width: 100%;
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
+	.site-nav .container,
+	.blz-nav-actions,
+	.blz-nav-buttons {
+		padding: 0;
+		margin: 0;
+		width: auto;
+		min-width: 0;
+		background: transparent !important;
+	}
+
 
 .blz-nav-logo {
   display: none;
@@ -5376,7 +5407,7 @@ PUBLICAR
   height: 22px;
   border-radius: 50%;
   background: white;
-  color: #ff5c00;
+  color: white;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -5448,15 +5479,8 @@ DESKTOP
   .blz-nav-logo img {
     height: 42px;
   }
+ 
 
-  .blz-nav-buttons { 
-    display: flex;
-    align-items: center;
-   /* justify-content: flex-end;*/
-    justify-content: center;
-    gap: 16px;
-
-  }
 
 }
 
@@ -6185,4 +6209,119 @@ DESKTOP
     max-width: 90%;
   }
 
+}
+
+ 
+	
+
+	/* 5. Convertir el botón en un círculo grande (64x64px) conservando su color */
+#btnNavPublicar.blz-publish-btn {
+	width: 68px;
+	height: 68px;
+	padding: 0;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btnNavPublicar.blz-publish-btn:hover {
+	transform: scale(1.07);
+	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+
+	/* 6. Ocultar el texto "Agregar Anuncio" dejando solo el signo + */
+	#btnNavPublicar span:not(.blz-plus-circle) {
+		display: none !important;
+	}
+
+	/* 7. Hacer el icono "+" grandazo y centrado */
+	#btnNavPublicar .blz-plus-circle {
+		width: auto;
+		height: auto;
+		background: transparent; /* Quita el circulito blanco interno si lo tenía */
+		font-size: 40px;
+		font-weight: bold;
+		line-height: 1;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+/* Animación de latido suave */
+@keyframes latidoPlus {
+	0% {
+		transform: scale(1);
+	}
+	15% {
+		transform: scale(1.14); /* Primer pulso */
+	}
+	30% {
+		transform: scale(1);
+	}
+	45% {
+		transform: scale(1.09); /* Segundo pulso más suave (como un corazón) */
+	}
+	70% {
+		transform: scale(1);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* Aplicar el latido al botón circular */
+#btnNavPublicar.blz-publish-btn {
+	animation: latidoPlus 2.2s infinite ease-in-out;
+}
+
+/* Pausar el latido al pasar el mouse o tocarlo */
+#btnNavPublicar.blz-publish-btn:hover {
+	animation-play-state: paused;
+	transform: scale(1.1);
+}
+
+
+
+
+
+
+/* Animación para el símbolo "+" interno */
+@keyframes latidoSimbolo {
+	0%, 100% {
+		transform: scale(1);
+	}
+	15% {
+		transform: scale(2.5); /* Crece más notablemente por dentro */
+	}
+	30% {
+		transform: scale(0.99); /* Se contrae un poquito al bajar */
+	}
+	45% {
+		transform: scale(2.5);
+	}
+	70% {
+		transform: scale(1);
+	}
+}
+
+/* Aplicar el latido al símbolo "+" */
+#btnNavPublicar .blz-plus-circle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transform-origin: center center;
+	animation: latidoSimbolo 2.2s infinite ease-in-out;
+}
+
+/* Pausar también el movimiento del "+" al pasar el mouse */
+#btnNavPublicar.blz-publish-btn:hover .blz-plus-circle {
+	animation-play-state: paused;
+	transform: scale(1.15);
 }

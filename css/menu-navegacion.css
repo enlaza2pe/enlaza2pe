@@ -427,22 +427,33 @@ body {
   -webkit-line-clamp: 2;
   overflow: hidden;
 } /* == CATEGORÍA ACTIVA Conserva el diseño de templatesBanner == */ /* ---- BANNER 1: REFER ---- */
+/* ---- BANNER REFER ---- */
 #contenedor-banners .cta-banner--refer.is-active {
   background: linear-gradient(
     135deg,
-    #5e72d8 0%,
-    #6e80e4 55%,
-    #9baef9 100%
+    #141e61 0%,
+    #2541b2 50%,
+    #0066ff 100%
   ) !important;
-} /* ---- BANNER 2: DIWALI ---- */
+  box-shadow: 0 6px 22px rgba(0, 102, 255, 0.42) !important;
+}
+/* ---- BANNER 2: DIWALI ---- */
 #contenedor-banners .cta-banner--diwali.is-active {
   background: radial-gradient(
       circle at 82% 22%,
-      rgba(255, 255, 255, 0.14),
-      transparent 60%
+      rgba(255, 255, 255, 0.16),
+      transparent 55%
     ),
-    linear-gradient(115deg, #3b1b52 0%, #5c2370 32%, #9a2e8f 62%, #e8569e 100%) !important;
+    linear-gradient(
+      115deg,
+      #240046 0%,
+      #5a189a 35%,
+      #9d00ff 68%,
+      #e6007e 100%
+    ) !important;
+  box-shadow: 0 6px 22px rgba(157, 0, 255, 0.42) !important;
 }
+
 #contenedor-banners .cta-banner--diwali.is-active .cta-title {
   color: #ffe9b8 !important; /* Color especial de título para Diwali */
 } /* ---- BANNER 3: CANDY ---- */
@@ -457,11 +468,13 @@ body {
 #contenedor-banners .cta-banner--festival.is-active {
   background: linear-gradient(
     120deg,
-    #7c6fe8 0%,
-    #a767d9 50%,
-    #e867a8 100%
+    #3a0ca3 0%,
+    #7209b7 50%,
+    #f72585 100%
   ) !important;
-} /* ---- BANNER 5: PRACTICE LEAGUES ---- */
+  box-shadow: 0 6px 22px rgba(247, 37, 133, 0.42) !important;
+}
+ /* ---- BANNER 5: PRACTICE LEAGUES ---- */
 #contenedor-banners .cta-banner--practice.is-active {
   background: linear-gradient(
     100deg,
@@ -473,11 +486,14 @@ body {
 #contenedor-banners .cta-banner--join.is-active {
   background: linear-gradient(
     110deg,
-    #2e9b63 0%,
-    #1f8e92 55%,
-    #1b7fa8 100%
+    #006b2d 0%,
+    #006680 48%,
+    #0039e6 100%
   ) !important;
-} /* ---- BANNER 7: VOTE FOR YOUR GAME ---- */
+  box-shadow: 0 6px 22px rgba(0, 57, 230, 0.45) !important;
+}
+
+ /* ---- BANNER 7: VOTE FOR YOUR GAME ---- */
 #contenedor-banners .cta-banner--vote.is-active {
   background: linear-gradient(
     105deg,
@@ -489,11 +505,13 @@ body {
 #contenedor-banners .cta-banner--raspberry.is-active {
   background: linear-gradient(
     105deg,
-    #e61b56 0%,
-    #ff4d6d 55%,
-    #ff85a2 100%
+    #9e0031 0%,
+    #d90429 52%,
+    #ff0055 100%
   ) !important;
+  box-shadow: 0 6px 20px rgba(217, 4, 41, 0.42) !important;
 }
+
 #contenedor-banners .cta-banner.is-active {
   box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.25) !important;
   letter-spacing: normal;

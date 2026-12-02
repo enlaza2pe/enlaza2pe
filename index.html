@@ -69,26 +69,17 @@
 		<div class="container">
 			<div class="blz-nav-actions">
 
-				<!-- Logo SOLO DESKTOP -->
-				<a href="index.html" class="blz-nav-logo">
-					<img src="img/logo.png" alt="Enlaza2">
-				</a>
-
 				<!-- Grupo botones -->
 				<div class="blz-nav-buttons">
-					<!-- Publicar -->
+					<!-- 1. Publicar (Arriba) -->
 					<div onclick="abrirFormularioPublicar()">
 						<div id="btnNavPublicar" class="blz-nav-btn blz-publish-btn js-menu-toggle">
 							<span class="blz-plus-circle">+</span>
 							<span>Agregar Anuncio</span>
 						</div>
 					</div>
-					<div class="blz-footer-links">
-						<a href="javascript:void(0)" onclick="abrirTerms()">
-							<u>Ver recomendaciones</u>
-						</a>
-					</div>
 				</div>
+
 			</div>
 		</div>
 	</nav>
@@ -122,12 +113,6 @@
 							<img id="previewFoto" src="https://i.ibb.co/VpzsVQ20/image-4bacd3a.jpg"
 								alt="Cartel del anuncio">
 
-							<!--<button type="button" class="blz-photo-action-pill" id="btnToggleMenuFoto"
-								aria-haspopup="true" aria-expanded="false">
-								<i class="bi bi-camera-fill"></i>
-								<span>Cambiar foto</span>
-								<i class="bi bi-chevron-down" style="font-size: 10px;"></i>
-							</button>-->
 
 							<button type="button" class="blz-photo-action-pill" id="btnToggleMenuFoto" role="combobox"
 								aria-haspopup="listbox" aria-expanded="false" aria-controls="menuOpcionesFoto"
@@ -241,46 +226,62 @@
 							</div>
 						</div>
 					</div>
-
+					<!-- Duración -->
 					<!-- Duración -->
 					<div class="blz-duration-section">
 						<div class="blz-duration-header">
-							<label>Elige duración de anuncio:</label>
-							<span class="blz-yape-badge">
-								<i class="bi bi-qr-code-scan"></i> Pagos con <strong>Yape</strong>
-							</span>
+							<label>
+								¿Cuántos DIAS estará publicado?:
+							</label>
 						</div>
+
 						<div class="blz-duration-options">
-							<!-- Botón horizontal superior de prueba gratuita -->
-							<button type="button" class="blz-dur-btn blz-dur-free active" data-dias="7" data-precio="0">
-								🎉 7 días · GRATIS (Por lanzamiento)
+							<button type="button" class="blz-dur-btn blz-dur-free active" data-dias="7" data-precio="0"
+								data-simbolo="Gratis">
+								<span class="blz-circle">7</span>
 							</button>
-							<button type="button" class="blz-dur-btn" data-dias="15" data-precio="5">
-								30 días · S/ 5
+
+							<button type="button" class="blz-dur-btn" data-dias="15" data-precio="5"
+								data-simbolo="S/ 5 (una inca cola)">
+								<span class="blz-circle">30</span>
 							</button>
-							<button type="button" class="blz-dur-btn" data-dias="30" data-precio="10">
-								60 días · S/ 10
+
+							<button type="button" class="blz-dur-btn" data-dias="30" data-precio="10"
+								data-simbolo="S/ 10  (un burguer)">
+								<span class="blz-circle">60</span>
 							</button>
-							<button type="button" class="blz-dur-btn" data-dias="90" data-precio="20">
-								<span class="blz-rec-tag">RECOMENDADO</span>
-								150 días · S/ 20
+
+							<button type="button" class="blz-dur-btn" data-dias="90" data-precio="20"
+								data-simbolo="S/ 20  (un cuarto de pollo)">
+								<span class="blz-rec-star" title="Recomendado">★</span>
+								<span class="blz-circle">150</span>
 							</button>
-							<button type="button" class="blz-dur-btn" data-dias="213" data-precio="35">
-								300 días · S/ 35
+
+							<button type="button" class="blz-dur-btn" data-dias="213" data-precio="35"
+								data-simbolo="S/ 35  (una pizza)">
+								<span class="blz-circle">300</span>
 							</button>
 						</div>
 
+						<div class="contenedor-pregunta">
+									<span id="blzMontoSimbolico" class="blz-monto-tag">¡Gratis!</span>
+								</div>
 					</div>
+
+
 
 					<!-- Honeypot anti-bots -->
 					<input type="text" id="gonzalo" name="website" autocomplete="off" tabindex="-1"
 						class="blz-honeypot">
 
 					<p style="font-size: 13px; color: #444; margin: 10px 0;">
-						✌️ <b>¿Qué sigue?</b> Presiona <b>ENVIAR</b> y manda el mensaje que saldrá en tu WhatsApp. 
-						<b>Ahí mismo lo aprobamos</b>.<br><br>
-						✌️ <b>¿Es gratis?</b> 
-						<b>Sí</b>, por 7 días. Si elegiste 30 días a más, <b>envía tu pantallazo de Yape.</b>
+						✌️ <b>¿Qué sigue?</b> Presiona <b>ENVIAR</b> y manda el mensaje que saldrá en tu WhatsApp.
+						<b>Allí lo verificamos y aprobamos</b>.<br><br>
+						✌️ <b>¿Es gratis?</b>
+						<b>Sí</b>, por 7 días. Si elegiste 30 días a más, <b>envía tu constancia de <span
+								class="blz-yape-badge">
+								<strong>Yape</strong>
+							</span></b>
 					</p>
 
 
@@ -428,6 +429,9 @@
 
 			<!-- PIE LEGAL (AL FINAL COMO CORRESPONDE) -->
 			<div class="blz-footer-bottom">
+				<a href="javascript:void(0)" onclick="abrirTerms()">
+					<u>Lee las recomendaciones, normas y reglas</u>
+				</a>
 			</div>
 		</div>
 	</footer>

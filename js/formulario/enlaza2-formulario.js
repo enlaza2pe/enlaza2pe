@@ -73,15 +73,28 @@ const IMAGEN_EN_BLANCO = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEA
 
 
     // Selección de duración
+    // Selección de duración
     const dur = t.closest('.blz-dur-btn');
     if (dur) {
       e.preventDefault();
       const tarjeta = tarjetaDe(dur);
       tarjeta.querySelectorAll('.blz-dur-btn').forEach((b) => b.classList.toggle('active', b === dur));
+
+      // Actualiza tu span original si existe en el botón ENVIAR
       const precioSpan = tarjeta.querySelector('#precioBoton');
-      if (precioSpan) {precioSpan.textContent = dur.dataset.precio === '0' ? 'Gratis' : `S/ ${dur.dataset.precio}`;}
+      if (precioSpan) {
+        precioSpan.textContent = dur.dataset.precio === '0' ? 'Gratis' : `S/ ${dur.dataset.precio}`;
+      }
+
+      // Actualiza el monto simbólico al costado de "Elige duración de anuncio:"
+      const montoSimbolico = tarjeta.querySelector('#blzMontoSimbolico');
+      if (montoSimbolico) {
+        const texto = dur.dataset.simbolo || (dur.dataset.precio === '0' ? 'Gratis' : `S/ ${dur.dataset.precio}`);
+        montoSimbolico.textContent = `${texto}`;
+      }
       return;
     }
+
 
     // Enviar anuncio
     const publicar = t.closest('#btnPublicarMini');
