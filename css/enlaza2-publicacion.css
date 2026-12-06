@@ -709,7 +709,7 @@
 
 .blz-duration-options .blz-dur-btn small {
   font-size: 10.5px;
-  color: #94a3b8;
+  color: grey;
 }
 
 .blz-duration-options .blz-dur-btn.active .blz-circle {
@@ -720,7 +720,7 @@
 }
 
 .blz-duration-options .blz-dur-btn.active small {
-  color: #ffffff;
+  color: grey;
   font-weight: 600;
 }
 
@@ -770,8 +770,7 @@
   font-weight: 800;
 }
 
-.blz-dur-btn small {
-  background-color: #e2e8f0;
+.blz-dur-btn small { 
   color: #475569;
   font-size: 10px;
   font-weight: 600;

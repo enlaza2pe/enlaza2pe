@@ -44,13 +44,13 @@
 	<link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="css/enlaza2-hero.css">
 	<title>enlaza2.pe &mdash; sitio web de servicio locales más buscados</title>
-	<script type="text/javascript">
+	<!--<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zmzj3c4ejb");
-</script>
+	</script>-->
 </head>
 
 <body>
@@ -234,11 +234,10 @@
 						</div>
 					</div>
 					<!-- Duración -->
-					<!-- Duración -->
 					<div class="blz-duration-section">
 						<div class="blz-duration-header">
 							<label>
-								¿Cuántos DIAS estará publicado?:
+								Selecciona la duración de tu anuncio:
 							</label>
 						</div>
 
@@ -246,33 +245,38 @@
 							<button type="button" class="blz-dur-btn blz-dur-free active" data-dias="7" data-precio="0"
 								data-simbolo="Gratis">
 								<span class="blz-circle">7</span>
+								<small>dias</small>
 							</button>
 
 							<button type="button" class="blz-dur-btn" data-dias="15" data-precio="5"
 								data-simbolo="S/ 5 (una inca cola)">
 								<span class="blz-circle">30</span>
+								<small>dias</small>
 							</button>
 
 							<button type="button" class="blz-dur-btn" data-dias="30" data-precio="10"
 								data-simbolo="S/ 10  (un burguer)">
 								<span class="blz-circle">60</span>
+								<small>dias</small>
 							</button>
 
 							<button type="button" class="blz-dur-btn" data-dias="90" data-precio="20"
 								data-simbolo="S/ 20  (un cuarto de pollo)">
 								<span class="blz-rec-star" title="Recomendado">★</span>
 								<span class="blz-circle">150</span>
+								<small>dias</small>
 							</button>
 
 							<button type="button" class="blz-dur-btn" data-dias="213" data-precio="35"
 								data-simbolo="S/ 35  (una pizza)">
 								<span class="blz-circle">300</span>
+								<small>dias</small>
 							</button>
 						</div>
 
 						<div class="contenedor-pregunta">
-									<span id="blzMontoSimbolico" class="blz-monto-tag">¡Gratis!</span>
-								</div>
+							<span id="blzMontoSimbolico" class="blz-monto-tag">¡Gratis!</span>
+						</div>
 					</div>
 
 
@@ -282,18 +286,20 @@
 						class="blz-honeypot">
 
 					<p style="font-size: 13px; color: #444; margin: 10px 0;">
-						✌️ <b>¿Qué sigue?</b> Presiona <b>ENVIAR</b> y manda el mensaje que saldrá en tu WhatsApp.
-						<b>Allí lo verificamos y aprobamos</b>.<br><br>
+						✌️ <b>¿Qué sigue?</b> Presiona <b>PUBLICAR</b>. Se abrirá WhatsApp con tu mensaje listo; solo dale a <b>enviar</b> sin modificar el texto.
+						.<br><br>
+						✌️ <b>¿Y luego?</b> Revisaremos que tu anuncio cumpla con las normas.</b>
+						<br><br>
 						✌️ <b>¿Es gratis?</b>
-						<b>Sí</b>, por 7 días. Si elegiste 30 días a más, <b>envía tu constancia de <span
+						<b>Sí</b>, por 7 días. Si elegiste 30 ó más días, <b>no olvides enviar tu constancia de <span
 								class="blz-yape-badge">
-								<strong>Yape</strong>
-							</span></b>
+								<strong>Yape</strong> 
+							</span>para activar tu anuncio.</b>
 					</p>
 
 
 					<button type="button" id="btnPublicarMini" class="blz-btn-publicar">
-						ENVIAR
+						PUBLICAR
 					</button>
 					<!--<span id="precioBoton">20</span>-->
 
@@ -356,16 +362,20 @@
 		<!-- SUBCATEGORIAS -->
 		<section id="resultados-bar" class="resultados-bar container" style="display:none;">
 			<div id="subcategorias-container" class="blz-badges-wrap"></div>
+
+			<!-- UBICADO EN -->
+			<div id="ubicaciones-bar" class="ubicaciones-bar" style="display:none;">
+				<!--<span class="ubicaciones-label">En:</span>-->
+				<div id="ubicaciones-container" class="blz-ubicaciones-wrap"></div>
+			</div>
+
+
+		<!-- TITULO -->
 			<div class="resultados-bar-header">
 				<h3 id="titulo-resultados"></h3>
 			</div>
 		</section>
 
-		<!-- UBICADO EN -->
-		<div id="ubicaciones-bar" class="ubicaciones-bar" style="display:none; margin-top: 10px;">
-			<!--<span class="ubicaciones-label">En:</span>-->
-			<div id="ubicaciones-container" class="blz-ubicaciones-wrap"></div>
-		</div>
 
 
 		<!-- ANUNCIOS DINAMICOS RENDERIZADOS -->

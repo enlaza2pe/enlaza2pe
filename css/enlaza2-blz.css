@@ -66,9 +66,9 @@
    ENCABEZADO DE CATEGORÍAS (MOBILE INTACTO)
 ========================================= */
 .blz-categorias-header {
-  padding: 10px 15px 10px;
+  /*padding: 10px 15px 10px;*/
   text-align: left;
-  margin-bottom: 4px;
+  /*margin-bottom: 4px;*/
 }
 
 .blz-categorias-header h2 {

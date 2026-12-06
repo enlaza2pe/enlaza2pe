@@ -112,14 +112,30 @@ Promise.all([
       "Asesoría Profesional": anunciosAsesorias
     };
 
-    renderBanners();
+    // 1. Detectar si el visitante llegó desde un QR (?categoria=Empleos)
+    const params = new URLSearchParams(window.location.search);
+    const catQR = params.get('categoria');
+    const grupoQR = catQR
+      ? categorias.find(c => c.categoria.toLowerCase() === catQR.toLowerCase())
+      : null;
+
+    // 2. Si vino por QR, movemos esa categoría al inicio [0] para que cargue primero a la izquierda
+    if (grupoQR) {
+      categorias = [
+        grupoQR,
+        ...categorias.filter(c => c.categoria !== grupoQR.categoria)
+      ];
+    }
+
+    renderBanners(Boolean(grupoQR));
 
     if (categorias.length > 0) {
       cargarCategoria(categorias[0].categoria, {
-        scroll: false,
-        compacto: false
+        scroll: Boolean(grupoQR),
+        compacto: Boolean(grupoQR)
       });
     }
+
 
   })
   .catch(error => {
@@ -157,7 +173,7 @@ function crearBanner(grupo, esPrimero) {
 }
 
 /*Banners configurados como sticky navbar en css*/
-function renderBanners() {
+/*function renderBanners() {
   const contenedor = document.getElementById('contenedor-banners');
   if (!contenedor) return;
 
@@ -181,7 +197,25 @@ function renderBanners() {
   setTimeout(() => {
     contenedor.scrollTo({ left: 0, behavior: 'smooth' });
   }, 700);
+}*/
+
+function renderBanners(vinoDeQR = false) {
+  const contenedor = document.getElementById('contenedor-banners');
+  if (!contenedor) return;
+
+  contenedor.innerHTML = categorias
+    .map((grupo, index) => crearBanner(grupo, index === 0))
+    .join('');
+
+  // Solo hace el rebote visual si entraron a la portada limpia sin QR
+  if (!vinoDeQR) {
+    contenedor.scrollTo({ left: 650, behavior: 'smooth' });
+    setTimeout(() => {
+      contenedor.scrollTo({ left: 0, behavior: 'smooth' });
+    }, 700);
+  }
 }
+
 
 
 /*   CLICK EN UNA CATEGORÍA */
