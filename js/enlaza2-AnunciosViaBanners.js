@@ -172,37 +172,12 @@ function crearBanner(grupo, esPrimero) {
   `;
 }
 
-/*Banners configurados como sticky navbar en css*/
-/*function renderBanners() {
-  const contenedor = document.getElementById('contenedor-banners');
-  if (!contenedor) return;
-
-  // Renderizado limpio identificando el primer elemento activo
-  contenedor.innerHTML = categorias
-    .map((grupo, index) => crearBanner(grupo, index === 0))
-    .join('');
-
-  // ESCUCHADOR DE EVENTOS: Llama a cargarCategoria al hacer clic en un banner
-  contenedor.querySelectorAll('.cta-banner').forEach(btn => {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault(); // Evita que el # recargue o mueva la pantalla al tope
-      const cat = this.dataset.categoria;
-      cargarCategoria(cat);
-    });
-  });
-
-  // EFECTO DE REBOTE AUTOMÁTICO (HINT ANIMATION) - Inicia al instante
-  contenedor.scrollTo({ left: 650, behavior: 'smooth' });
-
-  setTimeout(() => {
-    contenedor.scrollTo({ left: 0, behavior: 'smooth' });
-  }, 700);
-}*/
-
+/*Banners*/
 function renderBanners(vinoDeQR = false) {
   const contenedor = document.getElementById('contenedor-banners');
   if (!contenedor) return;
 
+  // Renderizado limpio identificando el primer elemento activo
   contenedor.innerHTML = categorias
     .map((grupo, index) => crearBanner(grupo, index === 0))
     .join('');
