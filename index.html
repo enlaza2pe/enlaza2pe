@@ -81,8 +81,8 @@
 					<!-- 1. Publicar (Arriba) -->
 					<div onclick="abrirFormularioPublicar()">
 						<div id="btnNavPublicar" class="blz-nav-btn blz-publish-btn js-menu-toggle">
-							<span class="blz-plus-circle">+</span>
-							<span>Agregar Anuncio</span>
+							<span class="blz-plus-circle"
+								style="font-size: 16px;text-align: center;">PUBLICAR<br>AQUÍ</span>
 						</div>
 					</div>
 				</div>
@@ -286,14 +286,15 @@
 						class="blz-honeypot">
 
 					<p style="font-size: 13px; color: #444; margin: 10px 0;">
-						✌️ <b>¿Qué sigue?</b> Presiona <b>PUBLICAR</b>. Se abrirá WhatsApp con tu mensaje listo; solo dale a <b>enviar</b> sin modificar el texto.
+						✌️ <b>¿Qué sigue?</b> Presiona <b>PUBLICAR</b>. Se abrirá WhatsApp con tu mensaje listo; solo
+						dale a <b>enviar</b> sin modificar el texto.
 						.<br><br>
 						✌️ <b>¿Y luego?</b> Revisaremos que tu anuncio cumpla con las normas.</b>
 						<br><br>
 						✌️ <b>¿Es gratis?</b>
 						<b>Sí</b>, por 7 días. Si elegiste 30 ó más días, <b>no olvides enviar tu constancia de <span
 								class="blz-yape-badge">
-								<strong>Yape</strong> 
+								<strong>Yape</strong>
 							</span>para activar tu anuncio.</b>
 					</p>
 
@@ -332,8 +333,8 @@
 						<!-- TÍTULO -->
 						<p data-aos="fade-right" data-aos-once="true" data-aos-delay="1100"
 							class="titulo-hero text-5xl font-bold leading-tight text-darken">
-							<span class="text-yellow-500">Olvida los carteles de la calle.</span> Encuentra servicios o
-							publica aquí
+							<span class="text-yellow-500">Ahorra tiempo y dinero.</span> Encuentra tus servicios o
+							publícalos aquí
 						</p>
 					</div>
 
@@ -360,42 +361,50 @@
 
 
 		<!-- SUBCATEGORIAS -->
-		<section id="resultados-bar" class="resultados-bar container" style="display:none;">
-			<div id="subcategorias-container" class="blz-badges-wrap"></div>
+		<!-- NUEVO CONTENEDOR PADRE PARA ARMAR LA CUADRÍCULA EN DESKTOP -->
+		<div class="layout-resultados-desktop">
 
-			<!-- UBICADO EN -->
-			<div id="ubicaciones-bar" class="ubicaciones-bar" style="display:none;">
-				<!--<span class="ubicaciones-label">En:</span>-->
-				<div id="ubicaciones-container" class="blz-ubicaciones-wrap"></div>
-			</div>
+			<!-- SUBCATEGORIAS (Tu HTML intacto) -->
+			<section id="resultados-bar" class="resultados-bar container" style="display:none;">
+				<div class="resultados-bar-header">
+					<h3 id="titulo-resultados"></h3>
+				</div>
 
+				<div id="subcategorias-container" class="blz-badges-wrap"></div>
 
-		<!-- TITULO -->
-			<div class="resultados-bar-header">
-				<h3 id="titulo-resultados"></h3>
-			</div>
-		</section>
-
-
-
-		<!-- ANUNCIOS DINAMICOS RENDERIZADOS -->
-		<section id="bloque-anuncios" class="mt-4">
-
-			<div class="resultados-bar-busqueda container">
-				<h3 id="titulo-resultados-buscador"></h3>
-			</div>
-
-
-			<div class="posts-entry">
-				<div class="container w-95">
-					<div class="row" id="tipo1"></div>
-
-					<!-- CONTENEDOR DE PAGINACIÓN AGREGADO -->
-					<div id="paginacion" class="d-flex justify-content-center align-items-center gap-3 my-4">
+				<div id="ubicaciones-bar" class="ubicaciones-bar" style="display:none; margin-top: 8px;">
+					<div class="blz-ubi-input-wrap" id="btn-abrir-modal-ubi">
+						<input type="text" id="input-ubicacion-display" class="blz-ubi-input"
+							value="Selecciona ubicación" readonly aria-label="Filtrar por ubicación">
+						<button type="button" id="btn-limpiar-ubi" class="blz-ubi-clear"
+							aria-label="Quitar filtro de ubicación">✕</button>
 					</div>
 				</div>
-			</div>
-		</section>
+
+				<!-- MODAL DE UBICACIONES (Tu HTML intacto) -->
+				<div id="modal-ubicaciones" class="blz-ubi-modal-overlay" style="display:none;">
+					<div class="blz-ubi-modal-card">
+						<div class="blz-ubi-modal-header">
+							<span>📍 Elige una zona</span>
+							<button type="button" id="btn-cerrar-modal-ubi" class="blz-ubi-modal-close">✕</button>
+						</div>
+						<div id="ubicaciones-lista-modal" class="blz-ubi-modal-list"></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ANUNCIOS DINAMICOS RENDERIZADOS (Tu HTML intacto) -->
+			<section id="bloque-anuncios" class="mt-4">
+				<div class="posts-entry">
+					<div class="container w-95">
+						<div class="row" id="tipo1"></div>
+						<div id="paginacion" class="d-flex justify-content-center align-items-center gap-3 my-4"></div>
+					</div>
+				</div>
+			</section>
+
+		</div>
+
 
 	</main>
 

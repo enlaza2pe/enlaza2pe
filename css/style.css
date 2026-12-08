@@ -5389,11 +5389,7 @@ PUBLICAR
 .blz-publish-btn {
   flex: 1.15;
   color: #fff;
-  background: linear-gradient(180deg,
-      #ffb100,
-      #ff6a00 45%,
-      #ff3d00 100%);
-
+  background: linear-gradient(180deg, #ff5e5e, #e61c1c 50%, #b30000 100%);
   box-shadow: 0 8px 20px rgba(255, 80, 0, .35);
 }
 
@@ -6216,10 +6212,9 @@ DESKTOP
 
 	/* 5. Convertir el botón en un círculo grande (64x64px) conservando su color */
 #btnNavPublicar.blz-publish-btn {
-	width: 68px;
-	height: 68px;
-	padding: 0;
-	border-radius: 50%;
+	width: 120px;
+	height: 50px;
+	padding: 0; 
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -6244,7 +6239,7 @@ DESKTOP
 		width: auto;
 		height: auto;
 		background: transparent; /* Quita el circulito blanco interno si lo tenía */
-		font-size: 40px;
+		font-size: 50px;
 		font-weight: bold;
 		line-height: 1;
 		margin: 0;
@@ -6260,13 +6255,13 @@ DESKTOP
 		transform: scale(1);
 	}
 	15% {
-		transform: scale(1.14); /* Primer pulso */
+		transform: scale(1.04); /* Primer pulso */
 	}
 	30% {
 		transform: scale(1);
 	}
 	45% {
-		transform: scale(1.09); /* Segundo pulso más suave (como un corazón) */
+		transform: scale(1.04); /* Segundo pulso más suave (como un corazón) */
 	}
 	70% {
 		transform: scale(1);
@@ -6278,7 +6273,7 @@ DESKTOP
 
 /* Aplicar el latido al botón circular */
 #btnNavPublicar.blz-publish-btn {
-	animation: latidoPlus 2.2s infinite ease-in-out;
+	animation: latidoPlus 2.9s infinite ease-in-out;
 }
 
 /* Pausar el latido al pasar el mouse o tocarlo */
@@ -6298,13 +6293,13 @@ DESKTOP
 		transform: scale(1);
 	}
 	15% {
-		transform: scale(2.5); /* Crece más notablemente por dentro */
+		transform: scale(1.4); /* Crece más notablemente por dentro */
 	}
 	30% {
 		transform: scale(0.99); /* Se contrae un poquito al bajar */
 	}
 	45% {
-		transform: scale(2.5);
+		transform: scale(1.4);
 	}
 	70% {
 		transform: scale(1);
@@ -6317,7 +6312,7 @@ DESKTOP
 	align-items: center;
 	justify-content: center;
 	transform-origin: center center;
-	animation: latidoSimbolo 2.2s infinite ease-in-out;
+	animation: latidoSimbolo 6.5s infinite ease-in-out;
 }
 
 /* Pausar también el movimiento del "+" al pasar el mouse */

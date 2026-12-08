@@ -189,6 +189,7 @@ function renderBanners(vinoDeQR = false) {
       contenedor.scrollTo({ left: 0, behavior: 'smooth' });
     }, 700);
   }
+  
 }
 
 

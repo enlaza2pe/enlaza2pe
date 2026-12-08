@@ -1,5 +1,5 @@
 /* === ATAJO: CLON BANNER + BADGES + UBICACIONES === */
-(function() {
+(function () {
 	const ID_CLON = "clon-banner-badges-atajo";
 	let clonBanners;
 	let clonBadges;
@@ -172,7 +172,7 @@
 
 	function barraClonListener() {
 		// Click en Banner clonado
-		document.addEventListener("click", function(e) {
+		document.addEventListener("click", function (e) {
 			const bannerClon = e.target.closest(`#${ID_CLON} .cta-banner`);
 			if (!bannerClon) return;
 			e.preventDefault();
@@ -188,7 +188,7 @@
 			});
 		}, true);
 		// Click en Subcategoría clonada
-		document.addEventListener("click", function(e) {
+		document.addEventListener("click", function (e) {
 			const badgeClon = e.target.closest(`#${ID_CLON} .blz-badge`);
 			if (!badgeClon) return;
 			e.preventDefault();
@@ -205,7 +205,7 @@
 			});
 		}, true);
 		// Click en Ubicación clonada
-		document.addEventListener("click", function(e) {
+		document.addEventListener("click", function (e) {
 			const ubiClon = e.target.closest(`#${ID_CLON} .blz-ubi-chip`);
 			if (!ubiClon) return;
 			e.preventDefault();
@@ -287,3 +287,49 @@
 		iniciarClonAtajo();
 	}
 })();
+
+function actualizarPosicionSidebar() {
+  const sidebar = document.getElementById("subcategorias-container");
+  const layout = document.querySelector(".layout-resultados-desktop");
+  const bloqueAnuncios = document.getElementById("bloque-anuncios");
+
+  if (!sidebar || !layout || !bloqueAnuncios) return;
+
+  // Solo aplica en desktop
+  if (window.innerWidth < 992) {
+    sidebar.classList.remove("sidebar-fijo");
+    sidebar.style.left = "";
+    sidebar.style.top = "";
+    return;
+  }
+
+  const header = document.querySelector(".resultados-bar-header");
+  const puntoActivacion = header 
+    ? header.getBoundingClientRect().bottom + window.scrollY 
+    : layout.offsetTop;
+
+  if (window.scrollY >= puntoActivacion) {
+    const leftPos = layout.getBoundingClientRect().left + 20;
+    sidebar.style.left = `${leftPos}px`;
+    sidebar.classList.add("sidebar-fijo");
+
+    // CÁLCULO EXACTO: No dejar que pase el borde inferior de los anuncios
+    let topPos = 20;
+    const limiteInferiorAnuncios = bloqueAnuncios.getBoundingClientRect().bottom;
+    const alturaSidebar = sidebar.offsetHeight;
+
+    // Si el fondo del panel sobrepasa el último anuncio, lo empujamos hacia arriba
+    if (limiteInferiorAnuncios < alturaSidebar + topPos) {
+      topPos = limiteInferiorAnuncios - alturaSidebar;
+    }
+
+    sidebar.style.setProperty("top", `${topPos}px`, "important");
+  } else {
+    sidebar.classList.remove("sidebar-fijo");
+    sidebar.style.left = "";
+    sidebar.style.top = "";
+  }
+}
+
+window.addEventListener("scroll", actualizarPosicionSidebar);
+window.addEventListener("resize", actualizarPosicionSidebar);

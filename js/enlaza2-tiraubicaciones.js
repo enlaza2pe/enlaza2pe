@@ -1,6 +1,6 @@
 // Variables globales de estado para recordar ambos filtros
 let subcategoriaActual = "Todos";
-let ubicacionActual = "Lugares";
+let ubicacionActual = "Selecciona ubicación"; 
 
 // Diccionario por si en el JSON de anuncios usas siglas (ej. "CDLR") y en categorías el nombre completo
 const equivalenciasUbicacion = {
@@ -16,7 +16,7 @@ function cargarCategoria(categoria, { scroll = true, compacto = true } = {}) {
 
   // Reiniciamos los filtros al cambiar de categoría
   subcategoriaActual = "Todos";
-  ubicacionActual = "Lugares";
+  ubicacionActual = "Selecciona ubicación"; 
 
   document.querySelectorAll("#contenedor-banners [data-categoria]").forEach(btn => {
     const activo = btn.dataset.categoria === categoria;
@@ -41,7 +41,7 @@ function cargarCategoria(categoria, { scroll = true, compacto = true } = {}) {
 }
 
 /* RENDERIZAR UBICACIONES */
-function renderUbicaciones(grupo) {
+/*function renderUbicaciones(grupo) {
   const bar = document.getElementById("ubicaciones-bar");
   const contenedor = document.getElementById("ubicaciones-container");
   if (!bar || !contenedor) return;
@@ -74,12 +74,109 @@ function renderUbicaciones(grupo) {
   `).join("");
 
   bar.style.display = "flex";
+}*/
+
+/* RENDERIZAR UBICACIONES (Prepara el input y las filas del modal) */
+function renderUbicaciones(grupo) {
+  const bar = document.getElementById("ubicaciones-bar");
+  const listaModal = document.getElementById("ubicaciones-lista-modal");
+  if (!bar || !listaModal) return;
+
+  if (!grupo.ubicado_en || grupo.ubicado_en.length === 0) {
+    bar.style.display = "none";
+    listaModal.innerHTML = "";
+    return;
+  }
+
+  // Filtramos si el JSON traía "Lugares" o "Todos" para evitar duplicados
+  const zonasLimpias = grupo.ubicado_en.filter(
+    u => u.toLowerCase() !== "lugares" && u.toLowerCase() !== "todos"
+  );
+
+  const ubicaciones = ["Selecciona ubicación", ...zonasLimpias];
+
+  // Rellenar las filas dentro del modal
+  listaModal.innerHTML = ubicaciones.map(ubi => `
+    <button type="button" class="blz-ubi-row ${ubi === ubicacionActual ? 'activo' : ''}" data-ubicacion="${ubi}">
+      <span>${ubi === 'Selecciona ubicación' ? 'Todas las ubicaciones' : ubi}</span>
+      ${ubi === ubicacionActual ? '<span>✓</span>' : ''}
+    </button>
+  `).join("");
+
+  actualizarInputUbicacion();
+  bar.style.display = "block";
 }
 
-/* EVENTO CLICK EN SUBCATEGORÍA Y UBICACIÓN */
+/* ACTUALIZA EL TEXTO DEL INPUT Y MUESTRA/OCULTA LA "X" AZUL */
+function actualizarInputUbicacion() {
+  const inputDisplay = document.getElementById("input-ubicacion-display");
+  if (inputDisplay) {
+    inputDisplay.value = ubicacionActual;
+  }
+}
+
+/* EVENTOS DE SUBCATEGORÍA, INPUT, MODAL Y BOTÓN "X" */
 document.addEventListener("click", function (e) {
   // 1. Click en Subcategoría
   const badgeSub = e.target.closest("[data-subcategoria]");
+  if (badgeSub) {
+    subcategoriaActual = badgeSub.dataset.subcategoria;
+    document.querySelectorAll("#subcategorias-container .blz-badge").forEach(lbl => lbl.classList.remove("activo"));
+    badgeSub.classList.add("activo");
+    ejecutarFiltroConLoader();
+    return;
+  }
+
+  // 2. Click en el botón azul "X" para resetear a "Lugares" sin abrir el modal
+if (e.target.closest("#btn-limpiar-ubi")) {
+  e.stopPropagation();
+  ubicacionActual = "Selecciona ubicación";
+  actualizarInputUbicacion();
+  marcarFilaActivaModal();
+  ejecutarFiltroConLoader();
+  return;
+}
+
+  // 3. Click en el input píldora para abrir el modal
+  if (e.target.closest("#btn-abrir-modal-ubi")) {
+    const modal = document.getElementById("modal-ubicaciones");
+    if (modal) modal.style.display = "flex";
+    return;
+  }
+
+  // 4. Click en una fila dentro del modal de ubicaciones
+  const filaUbi = e.target.closest("[data-ubicacion]");
+  if (filaUbi) {
+    ubicacionActual = filaUbi.dataset.ubicacion;
+    actualizarInputUbicacion();
+    marcarFilaActivaModal();
+    document.getElementById("modal-ubicaciones").style.display = "none";
+    ejecutarFiltroConLoader();
+    return;
+  }
+
+  // 5. Cerrar modal al tocar la X superior o el fondo oscuro
+  if (e.target.closest("#btn-cerrar-modal-ubi") || e.target.id === "modal-ubicaciones") {
+    const modal = document.getElementById("modal-ubicaciones");
+    if (modal) modal.style.display = "none";
+  }
+});
+
+/* ACTUALIZA marcarFilaActivaModal() */
+function marcarFilaActivaModal() {
+  document.querySelectorAll("#ubicaciones-lista-modal .blz-ubi-row").forEach(row => {
+    const esActiva = row.dataset.ubicacion === ubicacionActual;
+    row.classList.toggle("activo", esActiva);
+    const label = row.dataset.ubicacion === 'Selecciona ubicación' ? 'Todas las ubicaciones' : row.dataset.ubicacion;
+    row.innerHTML = `<span>${label}</span>${esActiva ? '<span>✓</span>' : ''}`;
+  });
+}
+
+
+/* EVENTO CLICK EN SUBCATEGORÍA Y UBICACIÓN */
+//document.addEventListener("click", function (e) {
+  // 1. Click en Subcategoría
+ /* const badgeSub = e.target.closest("[data-subcategoria]");
   if (badgeSub) {
     subcategoriaActual = badgeSub.dataset.subcategoria;
     document.querySelectorAll("#subcategorias-container .blz-badge").forEach(lbl => lbl.classList.remove("activo"));
@@ -98,7 +195,7 @@ document.addEventListener("click", function (e) {
     
     ejecutarFiltroConLoader();
   }
-});
+});*/
 
 function ejecutarFiltroConLoader() {
   if (typeof ejecutarConLoader === 'function') {
@@ -111,17 +208,17 @@ function ejecutarFiltroConLoader() {
 /* FILTRO COMBINADO (SUBCATEGORÍA + UBICACIÓN) */
 function aplicarFiltrosCombinados() {
   const filtrados = anunciosCategoriaActual.filter(anuncio => {
-    // Validar Subcategoría
     const cumpleSub = subcategoriaActual === "Todos" || (
       Array.isArray(anuncio.subcategory)
         ? anuncio.subcategory.includes(subcategoriaActual)
         : anuncio.subcategory === subcategoriaActual
     );
 
-    // Validar Ubicación (soporta strings, arrays y abreviaturas como CDLR)
     let cumpleUbi = true;
-    if (ubicacionActual !== "Lugares") {
+    // Solo filtra por zona si eligió una ubicación distinta al texto por defecto
+    if (ubicacionActual !== "Selecciona ubicación" && ubicacionActual !== "Lugares") {
       const valoresAceptados = equivalenciasUbicacion[ubicacionActual] || [ubicacionActual];
+
       if (Array.isArray(anuncio.ubicado_en)) {
         cumpleUbi = anuncio.ubicado_en.some(u => valoresAceptados.includes(u));
       } else {
