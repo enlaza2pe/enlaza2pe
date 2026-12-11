@@ -4,6 +4,14 @@ let anunciosCategoriaActual = [];
 let paginaActual = 1;
 const resultadosPorPagina = 30;
 
+// 1. URL oficial de GitHub Pages hacia tu comercios.json
+const DOMINIO_CATALOGOS = "https://" + "enlaza2pe." + "github.io";
+const URL_REGISTRY_COMERCIOS = `${DOMINIO_CATALOGOS}/catalogos/comercios.json`;
+
+let comercioActual = null; // Guardará { slug, nombre, icono, claseBanner, url }
+// 1. Modifica tu carga inicial para consultar también comercios.json si hay ?comercio= en la URL
+const params = new URLSearchParams(window.location.search);
+const comercioSlug = params.get('comercio')?.toLowerCase() || null;
 
 /* ========================================================
    BANNERS DESIGNS
@@ -84,7 +92,8 @@ Promise.all([
     return r.json();
   })
 ])
-  .then(([
+ //.then(([
+  .then(async([
     anunciosAlq,
     anunciosDelivery,
     anunciosEmpleos,
@@ -112,8 +121,12 @@ Promise.all([
       "Asesoría Profesional": anunciosAsesorias
     };
 
+    // PASO A: Consultar comercios.json si viene ?comercio= en la URL
+    await inicializarComercioSiExiste();
+
+
     // 1. Detectar si el visitante llegó desde un QR (?categoria=Empleos)
-    const params = new URLSearchParams(window.location.search);
+    //const params = new URLSearchParams(window.location.search);
     const catQR = params.get('categoria');
     const grupoQR = catQR
       ? categorias.find(c => c.categoria.toLowerCase() === catQR.toLowerCase())
@@ -127,13 +140,18 @@ Promise.all([
       ];
     }
 
-    renderBanners(Boolean(grupoQR));
+    renderBanners(Boolean(grupoQR || comercioActual));
 
-    if (categorias.length > 0) {
+    /*if (categorias.length > 0) {
       cargarCategoria(categorias[0].categoria, {
         scroll: Boolean(grupoQR),
         compacto: Boolean(grupoQR)
       });
+    }*/
+    if (comercioActual) {
+      mostrarComercioIframe();
+    } else if (categorias.length > 0) {
+      cargarCategoria(categorias[0].categoria, { scroll: Boolean(grupoQR), compacto: Boolean(grupoQR) });
     }
 
 
@@ -173,7 +191,8 @@ function crearBanner(grupo, esPrimero) {
 }
 
 /*Banners*/
-function renderBanners(vinoDeQR = false) {
+
+/*function renderBanners(vinoDeQR = false) {
   const contenedor = document.getElementById('contenedor-banners');
   if (!contenedor) return;
 
@@ -190,11 +209,120 @@ function renderBanners(vinoDeQR = false) {
     }, 700);
   }
   
+}*/
+
+// Ejecuta esto dentro de tu flujo principal (junto a la carga de categorías)
+async function inicializarComercioSiExiste() {
+  if (!comercioSlug) return null;
+  try {
+    const res = await fetch(`${URL_REGISTRY_COMERCIOS}?v=${Date.now()}`);
+    if (!res.ok) return null;
+    const registro = await res.json();
+    if (registro[comercioSlug]) {
+      comercioActual = { slug: comercioSlug, ...registro[comercioSlug] };
+      return comercioActual;
+    }
+  } catch (e) {
+    console.error("Error consultando el registro de comercios:", e);
+  }
+  return null;
 }
 
 
 
-/*   CLICK EN UNA CATEGORÍA */
+// 2. Renderizar banners empujando el comercio al inicio si existe
+function renderBanners(vinoDeQR = false) {
+  const contenedor = document.getElementById('contenedor-banners');
+  if (!contenedor) return;
+
+  let htmlComercio = "";
+  if (comercioActual) {
+    htmlComercio = `
+      <a class="cta-banner ${comercioActual.claseBanner || ''} is-active" 
+         data-comercio="${comercioActual.slug}" 
+         aria-pressed="true" 
+         href="#">
+        <span class="cta-icon" aria-hidden="true">${comercioActual.icono || "🏪"}</span>
+        <span class="cta-content">
+          <span class="cta-title-row">
+            <span class="cta-title">${comercioActual.nombre}</span>
+          </span>
+        </span>
+      </a>
+    `;
+  }
+
+  const htmlCategorias = categorias
+    .map((grupo, index) => crearBanner(grupo, !comercioActual && index === 0))
+    .join('');
+
+  contenedor.innerHTML = htmlComercio + htmlCategorias;
+
+  if (!vinoDeQR) {
+    contenedor.scrollTo({ left: 650, behavior: 'smooth' });
+    setTimeout(() => { contenedor.scrollTo({ left: 0, behavior: 'smooth' }); }, 700);
+  }
+}
+
+
+// 3. Cargar el iframe y ocultar badges, ubicación y bloque-anuncios
+function mostrarComercioIframe() {
+  if (!comercioActual) return;
+
+  // Activar solo el banner del comercio
+  document.querySelectorAll("#contenedor-banners [data-categoria], #contenedor-banners [data-comercio]").forEach(btn => {
+    const activo = btn.dataset.comercio === comercioActual.slug;
+    btn.classList.toggle("is-active", activo);
+    btn.setAttribute("aria-pressed", String(activo));
+  });
+
+  // Ocultar elementos de anuncios normales
+  document.getElementById("resultados-bar").style.display = "none";
+  document.getElementById("ubicaciones-bar").style.display = "none";
+  document.getElementById("bloque-anuncios").style.display = "none";
+
+  // Mostrar y cargar el iframe
+  const bloqueComercio = document.getElementById("bloque-comercio");
+  const iframe = document.getElementById("iframe-comercio");
+  bloqueComercio.style.display = "block";
+
+  if (!iframe.src.includes(comercioActual.url)) {
+    iframe.src = `${comercioActual.url}?v=${Date.now()}`;
+  }
+}
+
+// 4. Escuchar la altura exacta que envía el repositorio externo para autoajustar el iframe
+window.addEventListener("message", function (event) {
+  if (event.origin !== DOMINIO_CATALOGOS) return;
+  if (event.data && event.data.tipo === "ajustarAlturaCatalogo") {
+    const iframe = document.getElementById("iframe-comercio");
+    if (iframe && event.data.altura) {
+      iframe.style.height = event.data.altura + "px";
+    }
+  }
+});
+
+
+
+// 5. Alternar entre el banner del comercio y las categorías normales de enlaza2.pe
+document.addEventListener("click", function (e) {
+  const btnComercio = e.target.closest("#contenedor-banners [data-comercio]");
+  if (btnComercio) {
+    e.preventDefault();
+    mostrarComercioIframe();
+    return;
+  }
+
+  const btnCategoria = e.target.closest("#contenedor-banners [data-categoria]");
+  if (btnCategoria) {
+    document.getElementById("bloque-comercio").style.display = "none";
+    document.getElementById("bloque-anuncios").style.display = "block";
+  }
+});
+
+
+
+/*CLICK EN UNA CATEGORÍA */
 document.addEventListener("click", function (e) {
   const btn = e.target.closest("#contenedor-banners [data-categoria]");
   if (!btn) return;
@@ -205,7 +333,6 @@ document.addEventListener("click", function (e) {
   if (contenedor) {
     contenedor.classList.add('modo-compacto');
   }
-
 
   // Al hacer click de forma manual, pasa a cargarse con su diseño/clase compacta respectiva
   if (typeof ejecutarConLoader === 'function') {
