@@ -373,7 +373,7 @@
 
 				<div id="subcategorias-container" class="blz-badges-wrap"></div>
 
-				<div id="ubicaciones-bar" class="ubicaciones-bar" style="display:none; margin-top: 8px;">
+				<div id="ubicaciones-bar" class="ubicaciones-bar" style="display:none; margin-top: 8px;text-align: center;">
 					<div class="blz-ubi-input-wrap" id="btn-abrir-modal-ubi">
 						<input type="text" id="input-ubicacion-display" class="blz-ubi-input"
 							value="Selecciona ubicación" readonly aria-label="Filtrar por ubicación">
@@ -435,36 +435,41 @@
 	</div>
 
 	<!-- PIE DE PÁGINA -->
-				<!-- PIE LEGAL + BOTÓN QR -->
-			<div class="blz-footer-bottom" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+	<footer class="site-footer mt-5">
+		<div class="container">
+			<!-- BLOQUE PRINCIPAL: MARCA + BENEFICIOS -->
+			<div class="blz-footer-info">
+				<div class="blz-footer-about">
+					<h4>©
+						<script>document.write(new Date().getFullYear());</script> Enlaza2.pe
+					</h4>
+					<p>
+						El mejor sitio web para encontrar todos los anuncios de <strong>alquileres, empleos, servicios
+							generales, delivery
+							y asesorías</strong> en carmen de la legua.
+					</p>
+				</div>
+
+				<!-- PÍLDORAS DE VALOR -->
+				<div class="blz-footer-features">
+					<span><i class="bi bi-megaphone-fill"></i> Anuncios directos</span>
+					<span><i class="bi bi-grid-fill"></i> Búsqueda por categorías</span>
+					<span><i class="bi bi-people-fill"></i> Independientes y empresas</span>
+					<span><i class="bi bi-telephone-fill"></i> Contacto directo</span>
+				</div>
+			</div>
+
+			<!-- SEPARADOR -->
+			<div class="blz-footer-divider"></div>
+
+			<!-- PIE LEGAL (AL FINAL COMO CORRESPONDE) -->
+			<div class="blz-footer-bottom">
 				<a href="javascript:void(0)" onclick="abrirTerms()">
 					<u>Lee las recomendaciones, normas y reglas</u>
 				</a>
-
-				<!-- Botón con ícono SVG chiquito -->
-				<button type="button" id="btn-abrir-qr" class="blz-qr-trigger" title="Compartir página con QR" aria-label="Generar código QR">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-3 0h2v3h-2v-3zm3 3h3v2h-3v-2zm-3 2h2v3h-2v-3zm3 2h3v1h-3v-1zm-5-5h2v2h-2v-2z"/>
-					</svg>
-				</button>
 			</div>
 		</div>
 	</footer>
-
-	<!-- MODAL FLOTANTE PARA EL QR -->
-	<div id="modal-qr" class="blz-qr-modal" style="display: none;">
-		<div class="blz-qr-box">
-			<button type="button" id="btn-cerrar-qr" class="blz-qr-close">&times;</button>
-			<h5 style="margin: 0 0 8px;">Compartir Enlaza2.pe</h5>
-			<p style="font-size: 13px; color: #666; margin: 0 0 14px;">Escanea o descarga el código QR</p>
-			
-			<canvas id="canvas-qr-footer"></canvas>
-			
-			<button type="button" id="btn-descargar-qr" class="blz-qr-download">
-				Descargar QR
-			</button>
-		</div>
-	</div>
 
 
 
@@ -493,8 +498,7 @@
 
 		</div>
 	</div>
-
-	<canvas id="mi-qr"></canvas>
+ 
 	<script src="qrcode.min.js"></script>
 	<script src="app.js"></script>
 
@@ -519,7 +523,7 @@
 	<script src="js/enlaza2-AnunciosViaBanners.js"></script>
 	<script src="js/enlaza2-menuatajonavbar.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.min.js"></script>
-	<script src="js/enlaza2-tiraubicaciones.js"></script> 
+	<script src="js/enlaza2-tiraubicaciones.js"></script>
 
 </body>
 

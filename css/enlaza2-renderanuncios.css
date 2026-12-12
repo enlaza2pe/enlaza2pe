@@ -377,3 +377,34 @@
   flex-direction: column;
   justify-content: space-between;
 }
+
+.blz-distrito-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 16px); /* Se adapta al ancho de la imagen con margen de 8px a cada lado */
+  background-color: rgba(15, 18, 22, 0.85); /* Negro elegante translúcido */
+  backdrop-filter: blur(4px); /* Efecto cristal sutil */
+  -webkit-backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  z-index: 3; /* Por encima de la imagen, debajo de modales */
+  pointer-events: none; /* Permite que al tocarlo siga abriendo la galería */
+  
+  /* Evita que textos largos rompan el diseño */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.blz-distrito-badge i {
+  color: #38bdf8; /* Detalle celeste sutil en el pin para darle vida al negro */
+  margin-right: 3px;
+  font-size: 10px;
+}

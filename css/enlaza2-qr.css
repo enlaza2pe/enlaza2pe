@@ -1,5 +1,5 @@
 /* Botón pequeño en el footer */
-.blz-qr-trigger {
+/*.blz-qr-trigger {
 	background: transparent;
 	border: 1px solid currentColor;
 	color: inherit;
@@ -17,8 +17,6 @@
 	opacity: 1;
 	transform: scale(1.05);
 }
-
-/* Fondo oscuro del modal */
 .blz-qr-modal {
 	position: fixed;
 	inset: 0;
@@ -30,7 +28,6 @@
 	padding: 16px;
 }
 
-/* Caja blanca del modal */
 .blz-qr-box {
 	background: #ffffff;
 	color: #222222;
@@ -66,8 +63,9 @@
 	padding: 10px;
 	border: none;
 	border-radius: 8px;
-	background: #e65100; /* Tono naranja acorde a tus botones */
+	background: #e65100; 
 	color: #fff;
 	font-weight: 600;
 	cursor: pointer;
 }
+*/

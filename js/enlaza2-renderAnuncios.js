@@ -1,4 +1,4 @@
- // Mapa de colores por subcategoría
+// Mapa de colores por subcategoría
 const COLORES_SUBCATEGORIAS = {
   refer: "#4157d2",
   diwali: "#9A2E8F",
@@ -28,6 +28,12 @@ function diseño1(a, categoria, palabrasCoincidentes = []) {
     ? a.thumbnail
     : imagenesFullHD;
 
+  // 3. DISTRITO FLOTANTE
+  const distritoHTML = a.ubicado_en
+    ? `<span class="blz-distrito-badge"><i class="bi bi-geo-alt-fill"></i> ${a.ubicado_en}</span>`
+    : "";
+
+
   return `
     <div class="col-12 col-md-6 mb-3">
       <div class="blz-horizontal-card">
@@ -42,7 +48,10 @@ function diseño1(a, categoria, palabrasCoincidentes = []) {
                 ${crearGaleria(imagenesMiniatura)}
               </div>
             </a>
+            <!-- DISTRITO FLOTANTE -->
+            ${distritoHTML}
           </div>
+
 
           <div class="blz-card-content-side">
             <div class="blz-card-body-text">
@@ -168,7 +177,7 @@ function procesarContacto(contacto, tituloAnuncio) {
       urlDestino = `https://${urlDestino}`;
     }
     window.location.href = urlDestino;
-  } 
+  }
   // Caso 2: Página web externa
   else if (urlEvaluar.includes("http://") || urlEvaluar.includes("https://") || urlEvaluar.includes("www.")) {
     let urlDestino = contacto.trim();
@@ -176,7 +185,7 @@ function procesarContacto(contacto, tituloAnuncio) {
       urlDestino = "https://" + urlDestino;
     }
     abrirVista(urlDestino);
-  } 
+  }
   // Caso 3: WhatsApp (Número de celular)
   else {
     let numeroLimpio = String(contacto).replace(/\D/g, '');
