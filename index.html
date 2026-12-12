@@ -100,215 +100,126 @@
 	</div>
 -->
 
-	<!---=================================PUBLICAR==============================================-->
+	<!---===== PUBLICAR (TODO EN UN SOLO PASO - DISEÑO MINIMALISTA) =====-->
+<div class="js-clone-nav">
+  <div id="menu-formulario">
+    <div class="blz-publicar-wrapper">
+      <div class="blz-publicar-card">
 
+        <!-- Cabecera -->
+        <div class="blz-form-header">
+          <h2>Publicar anuncio</h2>
+        </div>
 
-	<!---===== PUBLICAR (TODO EN UN SOLO PASO) =====-->
-	<div class="js-clone-nav">
-		<div id="menu-formulario">
-			<div class="blz-publicar-wrapper">
-				<div class="blz-publicar-card">
+        <!-- 1. Categorías (Checkboxes de selección única en caja con borde delgado) -->
+        <div class="blz-section-group">
+          <label class="blz-section-label">¿Qué publicas?*</label>
+          <div class="blz-bordered-box blz-grid-3">
+            <label class="blz-check-item">
+              <input type="checkbox" name="categoriaAnuncio" value="Catálogo web QR" data-img="https://i.ibb.co/VpzsVQ20/image-4bacd3a.jpg">
+              <span>Catálogo web QR</span>
+            </label>
+            <label class="blz-check-item">
+              <input type="checkbox" name="categoriaAnuncio" value="Envíos a domicilio">
+              <span>Envíos a domicilio</span>
+            </label>
+            <label class="blz-check-item">
+              <input type="checkbox" name="categoriaAnuncio" value="Empleos" checked>
+              <span>Empleos</span>
+            </label>
+            <label class="blz-check-item">
+              <input type="checkbox" name="categoriaAnuncio" value="Alquileres">
+              <span>Alquileres</span>
+            </label>
+            <label class="blz-check-item">
+              <input type="checkbox" name="categoriaAnuncio" value="Servicios Generales">
+              <span>Servicios Generales</span>
+            </label>
+            <label class="blz-check-item">
+              <input type="checkbox" name="categoriaAnuncio" value="Asesoría Profesional">
+              <span>Asesoría Profesional</span>
+            </label>
+          </div>
+        </div>
 
-					<div class="blz-form-header">
-						<h2>Ingresa tu anuncio</h2>
-					</div>
+        <!-- 2. Descripción única (Título + Detalles) -->
+        <div class="blz-section-group">
+          <label class="blz-section-label" for="miniDescripcion">Descripción del anuncio*</label>
+          <div class="blz-field blz-textarea-box">
+            <textarea id="miniDescripcion" maxlength="350" placeholder="Escribe el título y los detalles de tu anuncio..."></textarea>
+            <div class="blz-counter"><span id="countDescripcion">0</span>/350</div>
+          </div>
+        </div>
 
-					<div class="blz-main-card">
-						<!-- Columna izquierda: foto + menú "Cambiar foto" -->
-						<div class="blz-photo-upload" id="contenedorFoto">
-							<input type="file" id="miniFoto" accept="image/*" hidden>
+        <!-- 3. Imágenes (2 opciones de selección única) -->
+        <div class="blz-section-group">
+          <label class="blz-section-label">Imágenes</label>
+          <div class="blz-stack-options">
+            <label class="blz-check-item">
+              <input type="checkbox" name="opcionImagen" value="No tengo imágenes">
+              <span>No tengo imágenes</span>
+            </label>
+            <label class="blz-check-item">
+              <input type="checkbox" name="opcionImagen" value="Tengo imágenes (envío solo por WhatsApp)" checked>
+              <span>Tengo imágenes (envío solo por WhatsApp)</span>
+            </label>
+          </div>
+        </div>
 
-							<img id="previewFoto" src="https://i.ibb.co/VpzsVQ20/image-4bacd3a.jpg"
-								alt="Cartel del anuncio">
+        <!-- 4. WhatsApp de contacto -->
+        <div class="blz-section-group">
+          <label class="blz-section-label" for="miniWhatsapp">WhatsApp de contacto*</label>
+          <div class="blz-field blz-whatsapp-input">
+            <i class="bi bi-whatsapp"></i>
+            <input type="tel" id="miniWhatsapp" maxlength="15" placeholder="+51 999 999 999">
+          </div>
+        </div>
 
+        <!-- 5. Duración compacta con acordeón inline -->
+        <div class="blz-duration-inline">
+          <div class="blz-duration-summary">
+            <i class="bi bi-clock"></i>
+            <span>Duración: <strong id="textoDuracionActual">7 días (Gratis)</strong></span>
+            <button type="button" id="btnToggleDuracion" class="blz-link-toggle">
+              <span id="textoToggleDuracion">Cambiar</span>
+              <i class="bi bi-chevron-down" id="iconoToggleDuracion"></i>
+            </button>
+          </div>
 
-							<button type="button" class="blz-photo-action-pill" id="btnToggleMenuFoto" role="combobox"
-								aria-haspopup="listbox" aria-expanded="false" aria-controls="menuOpcionesFoto"
-								autocomplete="off">
+          <!-- Panel desplegable oculto por defecto -->
+          <div class="blz-bordered-box blz-grid-2 blz-duration-panel" id="panelDuracion" hidden>
+            <label class="blz-check-item">
+              <input type="checkbox" name="duracionAnuncio" value="7" data-dias="7" data-precio="0" data-label="7 días (Gratis)" checked>
+              <span>7 días (Gratis)</span>
+            </label>
+            <label class="blz-check-item">
+              <input type="checkbox" name="duracionAnuncio" value="30" data-dias="30" data-precio="10" data-label="30 días - S/ 10">
+              <span>30 días - S/ 10</span>
+            </label>
+            <label class="blz-check-item">
+              <input type="checkbox" name="duracionAnuncio" value="60" data-dias="60" data-precio="18" data-label="60 días - S/ 18">
+              <span>60 días - S/ 18</span>
+            </label>
+            <label class="blz-check-item">
+              <input type="checkbox" name="duracionAnuncio" value="150" data-dias="150" data-precio="35" data-label="150 días - S/ 35">
+              <span>150 días - S/ 35</span>
+            </label>
+          </div>
+        </div>
 
-								<i class="bi bi-camera-fill"></i>
-								<span id="textoBotonFoto">Cambiar foto</span>
-								<i class="bi bi-chevron-down blz-chevron"></i>
-							</button>
+        <!-- Honeypot anti-bots -->
+        <input type="text" id="gonzalo" name="website" autocomplete="off" tabindex="-1" class="blz-honeypot">
 
-							<div class="blz-photo-menu" id="menuOpcionesFoto">
-								<!-- OPCIÓN 2: Radio buttons de Carteles genéricos -->
-								<!--<div class="blz-menu-divider">Usar carteles genéricos:</div>-->
+        <!-- Botón principal -->
+        <button type="button" id="btnPublicarMini" class="blz-btn-publicar">
+          Publicar gratis
+        </button>
 
-								<div class="blz-menu-list" id="listaCartelesGenericos">
-									<div class="blz-menu-group">Alquileres</div>
-									<label class="blz-menu-item blz-radio-row active">
-										<input type="radio" name="opcionFotoAnuncio" value="Se alquila (general)"
-											data-cat="Alquileres" checked>
-										<span>"Se alquila"</span>
-									</label>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Se alquila cuarto"
-											data-cat="Alquileres">
-										<span>"Se alquila cuarto"</span>
-									</label>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Se alquila depa"
-											data-cat="Alquileres">
-										<span>"Se alquila depa"</span>
-									</label>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Se alquila local"
-											data-cat="Alquileres">
-										<span>"Se alquila local"</span>
-									</label>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Se vende casa"
-											data-cat="Ventas">
-										<span>"Se vende casa"</span>
-									</label>
+      </div>
+    </div>
+  </div>
+</div>
 
-									<div class="blz-menu-group">Servicios Generales</div>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Servicios generales"
-											data-cat="Servicios">
-										<span>"Realizo servicios generales"</span>
-									</label>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Servicio de electricista"
-											data-cat="Servicios">
-										<span>"Servicio de electricista"</span>
-									</label>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Servicio de albañilería"
-											data-cat="Servicios">
-										<span>"Servicio de albañilería"</span>
-									</label>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Servicio de pintor"
-											data-cat="Servicios">
-										<span>"Servicio de pintor"</span>
-									</label>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Servicio de gasfitero"
-											data-cat="Servicios">
-										<span>"Servicio de gasfitero"</span>
-									</label>
-
-									<div class="blz-menu-group">Empleos</div>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Se necesita trabajador"
-											data-cat="Empleos">
-										<span>"Se necesita trabajador"</span>
-									</label>
-
-									<div class="blz-menu-group">Entrega a domicilio</div>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Hago delivery"
-											data-cat="Servicios">
-										<span>"Hago delivery"</span>
-									</label>
-
-									<div class="blz-menu-group">Asesorías profesionales</div>
-									<label class="blz-menu-item blz-radio-row">
-										<input type="radio" name="opcionFotoAnuncio" value="Brindo asesoría profesional"
-											data-cat="Servicios">
-										<span>"Brindo asesoría profesional"</span>
-									</label>
-								</div>
-								<!-- OPCIÓN 1: Radio button "Sí tengo mis imágenes" -->
-								<label class="blz-menu-item blz-item-upload blz-radio-row">
-									<input type="radio" name="opcionFotoAnuncio" value="Foto propia" data-propia="true">
-									<span>YA TENGO IMAGEN (SE TE PEDIRÁ TRAS APROBACIÓN)</span>
-								</label>
-							</div>
-						</div>
-
-						<!-- Columna derecha: campos -->
-						<div class="blz-inputs-column">
-							<div class="blz-field">
-								<input type="text" id="miniTitulo" maxlength="60" placeholder="Título de tu anuncio">
-							</div>
-							<div class="blz-field blz-textarea-box">
-								<textarea id="miniDescripcion" maxlength="350"
-									placeholder="Descripción de tu anuncio"></textarea>
-								<div class="blz-counter"><span id="countDescripcion">350</span></div>
-							</div>
-							<div class="blz-field">
-								<input type="tel" id="miniWhatsapp" maxlength="15" placeholder="WhatsApp">
-							</div>
-						</div>
-					</div>
-					<!-- Duración -->
-					<div class="blz-duration-section">
-						<div class="blz-duration-header">
-							<label>
-								Selecciona la duración de tu anuncio:
-							</label>
-						</div>
-
-						<div class="blz-duration-options">
-							<button type="button" class="blz-dur-btn blz-dur-free active" data-dias="7" data-precio="0"
-								data-simbolo="Gratis">
-								<span class="blz-circle">7</span>
-								<small>dias</small>
-							</button>
-
-							<button type="button" class="blz-dur-btn" data-dias="15" data-precio="5"
-								data-simbolo="S/ 5 (una inca cola)">
-								<span class="blz-circle">30</span>
-								<small>dias</small>
-							</button>
-
-							<button type="button" class="blz-dur-btn" data-dias="30" data-precio="10"
-								data-simbolo="S/ 10  (un burguer)">
-								<span class="blz-circle">60</span>
-								<small>dias</small>
-							</button>
-
-							<button type="button" class="blz-dur-btn" data-dias="90" data-precio="20"
-								data-simbolo="S/ 20  (un cuarto de pollo)">
-								<span class="blz-rec-star" title="Recomendado">★</span>
-								<span class="blz-circle">150</span>
-								<small>dias</small>
-							</button>
-
-							<button type="button" class="blz-dur-btn" data-dias="213" data-precio="35"
-								data-simbolo="S/ 35  (una pizza)">
-								<span class="blz-circle">300</span>
-								<small>dias</small>
-							</button>
-						</div>
-
-						<div class="contenedor-pregunta">
-							<span id="blzMontoSimbolico" class="blz-monto-tag">¡Gratis!</span>
-						</div>
-					</div>
-
-
-
-					<!-- Honeypot anti-bots -->
-					<input type="text" id="gonzalo" name="website" autocomplete="off" tabindex="-1"
-						class="blz-honeypot">
-
-					<p style="font-size: 13px; color: #444; margin: 10px 0;">
-						✌️ <b>¿Qué sigue?</b> Presiona <b>PUBLICAR</b>. Se abrirá WhatsApp con tu mensaje listo; solo
-						dale a <b>enviar</b> sin modificar el texto.
-						.<br><br>
-						✌️ <b>¿Y luego?</b> Revisaremos que tu anuncio cumpla con las normas.</b>
-						<br><br>
-						✌️ <b>¿Es gratis?</b>
-						<b>Sí</b>, por 7 días. Si elegiste 30 ó más días, <b>no olvides enviar tu constancia de <span
-								class="blz-yape-badge">
-								<strong>Yape</strong>
-							</span>para activar tu anuncio.</b>
-					</p>
-
-
-					<button type="button" id="btnPublicarMini" class="blz-btn-publicar">
-						PUBLICAR
-					</button>
-					<!--<span id="precioBoton">20</span>-->
-
-				</div>
-			</div>
-		</div>
-	</div>
 
 
 	<!---=================================HERO==============================================-->
