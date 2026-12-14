@@ -101,124 +101,131 @@
 -->
 
 	<!---===== PUBLICAR (TODO EN UN SOLO PASO - DISEÑO MINIMALISTA) =====-->
-<div class="js-clone-nav">
-  <div id="menu-formulario">
-    <div class="blz-publicar-wrapper">
-      <div class="blz-publicar-card">
+	<div class="js-clone-nav">
+		<div id="menu-formulario">
+			<div class="blz-publicar-wrapper">
+				<div class="blz-publicar-card">
 
-        <!-- Cabecera -->
-        <div class="blz-form-header">
-          <h2>Publicar anuncio</h2>
-        </div>
+					<!-- Cabecera -->
+					<div class="blz-form-header">
+						<h2>Publicar anuncio</h2>
+					</div>
 
-        <!-- 1. Categorías (Checkboxes de selección única en caja con borde delgado) -->
-        <div class="blz-section-group">
-          <label class="blz-section-label">¿Qué publicas?*</label>
-          <div class="blz-bordered-box blz-grid-3">
-            <label class="blz-check-item">
-              <input type="checkbox" name="categoriaAnuncio" value="Catálogo web QR" data-img="https://i.ibb.co/VpzsVQ20/image-4bacd3a.jpg">
-              <span>Catálogo web QR</span>
-            </label>
-            <label class="blz-check-item">
-              <input type="checkbox" name="categoriaAnuncio" value="Envíos a domicilio">
-              <span>Envíos a domicilio</span>
-            </label>
-            <label class="blz-check-item">
-              <input type="checkbox" name="categoriaAnuncio" value="Empleos" checked>
-              <span>Empleos</span>
-            </label>
-            <label class="blz-check-item">
-              <input type="checkbox" name="categoriaAnuncio" value="Alquileres">
-              <span>Alquileres</span>
-            </label>
-            <label class="blz-check-item">
-              <input type="checkbox" name="categoriaAnuncio" value="Servicios Generales">
-              <span>Servicios Generales</span>
-            </label>
-            <label class="blz-check-item">
-              <input type="checkbox" name="categoriaAnuncio" value="Asesoría Profesional">
-              <span>Asesoría Profesional</span>
-            </label>
-          </div>
-        </div>
+					<!-- 1. Categorías (Checkboxes de selección única en caja con borde delgado) -->
+					<div class="blz-section-group">
+						<label class="blz-section-label">Elije el tipo de anuncio?</label>
+						<div class="blz-bordered-box blz-grid-3">
+							<label class="blz-check-item">
+								<input type="checkbox" name="categoriaAnuncio" value="Envíos a domicilio">
+								<span>Servicio con delivery</span>
+							</label>
+							<label class="blz-check-item">
+								<input type="checkbox" name="categoriaAnuncio" value="Empleos" checked>
+								<span>Empleos</span>
+							</label>
+							<label class="blz-check-item">
+								<input type="checkbox" name="categoriaAnuncio" value="Alquileres">
+								<span>Alquileres</span>
+							</label>
+							<label class="blz-check-item">
+								<input type="checkbox" name="categoriaAnuncio" value="Servicios Generales">
+								<span>Servicios Generales</span>
+							</label>
+							<label class="blz-check-item">
+								<input type="checkbox" name="categoriaAnuncio" value="Asesoría Profesional">
+								<span>Asesoría Profesional</span>
+							</label>
+							<label class="blz-check-item">
+								<input type="checkbox" name="categoriaAnuncio" value="Catálogo web QR">
+								<span>QR para Catálogo web</span>
+							</label>
+						</div>
+					</div>
 
-        <!-- 2. Descripción única (Título + Detalles) -->
-        <div class="blz-section-group">
-          <label class="blz-section-label" for="miniDescripcion">Descripción del anuncio*</label>
-          <div class="blz-field blz-textarea-box">
-            <textarea id="miniDescripcion" maxlength="350" placeholder="Escribe el título y los detalles de tu anuncio..."></textarea>
-            <div class="blz-counter"><span id="countDescripcion">0</span>/350</div>
-          </div>
-        </div>
+					<!-- 2. Descripción única (Título + Detalles) -->
+					<div class="blz-section-group">
+						<label class="blz-section-label" for="miniDescripcion">Escribe tu anuncio</label>
+						<div class="blz-field blz-textarea-box">
+							<textarea id="miniDescripcion" maxlength="350"
+								placeholder="Escribe el título y los detalles de tu anuncio..."></textarea>
+							<div class="blz-counter"><span id="countDescripcion">0</span>/350</div>
+						</div>
+					</div>
 
-        <!-- 3. Imágenes (2 opciones de selección única) -->
-        <div class="blz-section-group">
-          <label class="blz-section-label">Imágenes</label>
-          <div class="blz-stack-options">
-            <label class="blz-check-item">
-              <input type="checkbox" name="opcionImagen" value="No tengo imágenes">
-              <span>No tengo imágenes</span>
-            </label>
-            <label class="blz-check-item">
-              <input type="checkbox" name="opcionImagen" value="Tengo imágenes (envío solo por WhatsApp)" checked>
-              <span>Tengo imágenes (envío solo por WhatsApp)</span>
-            </label>
-          </div>
-        </div>
+					<!-- 3. Imágenes (2 opciones de selección única) -->
+					<div class="blz-section-group">
+						<label class="blz-section-label">Imágenes</label>
+						<div class="blz-stack-options">
+							<label class="blz-check-item">
+								<input type="checkbox" name="opcionImagen" value="No tengo imágenes">
+								<span>No tengo imágenes</span>
+							</label>
+							<label class="blz-check-item">
+								<input type="checkbox" name="opcionImagen"
+									value="Tengo imágenes (envío solo por WhatsApp)" checked>
+								<span>Tengo imágenes (envío solo por WhatsApp)</span>
+							</label>
+						</div>
+					</div>
 
-        <!-- 4. WhatsApp de contacto -->
-        <div class="blz-section-group">
-          <label class="blz-section-label" for="miniWhatsapp">WhatsApp de contacto*</label>
-          <div class="blz-field blz-whatsapp-input">
-            <i class="bi bi-whatsapp"></i>
-            <input type="tel" id="miniWhatsapp" maxlength="15" placeholder="+51 999 999 999">
-          </div>
-        </div>
+					<!-- 4. WhatsApp de contacto -->
+					<div class="blz-section-group">
+						<label class="blz-section-label" for="miniWhatsapp">WhatsApp de contacto*</label>
+						<div class="blz-field blz-whatsapp-input">
+							<i class="bi bi-whatsapp"></i>
+							<input type="tel" id="miniWhatsapp" maxlength="15" placeholder="+51 999 999 999">
+						</div>
+					</div>
 
-        <!-- 5. Duración compacta con acordeón inline -->
-        <div class="blz-duration-inline">
-          <div class="blz-duration-summary">
-            <i class="bi bi-clock"></i>
-            <span>Duración: <strong id="textoDuracionActual">7 días (Gratis)</strong></span>
-            <button type="button" id="btnToggleDuracion" class="blz-link-toggle">
-              <span id="textoToggleDuracion">Cambiar</span>
-              <i class="bi bi-chevron-down" id="iconoToggleDuracion"></i>
-            </button>
-          </div>
+					<!-- 5. Duración compacta con acordeón inline -->
+					<div class="blz-duration-inline">
+						<div class="blz-duration-summary">
+							<i class="bi bi-clock"></i>
+							<span>Duración: <strong id="textoDuracionActual">7 días (Gratis)</strong></span>
+							<button type="button" id="btnToggleDuracion" class="blz-link-toggle">
+								<span id="textoToggleDuracion">Cambiar</span>
+								<i class="bi bi-chevron-down" id="iconoToggleDuracion"></i>
+							</button>
+						</div>
 
-          <!-- Panel desplegable oculto por defecto -->
-          <div class="blz-bordered-box blz-grid-2 blz-duration-panel" id="panelDuracion" hidden>
-            <label class="blz-check-item">
-              <input type="checkbox" name="duracionAnuncio" value="7" data-dias="7" data-precio="0" data-label="7 días (Gratis)" checked>
-              <span>7 días (Gratis)</span>
-            </label>
-            <label class="blz-check-item">
-              <input type="checkbox" name="duracionAnuncio" value="30" data-dias="30" data-precio="10" data-label="30 días - S/ 10">
-              <span>30 días - S/ 10</span>
-            </label>
-            <label class="blz-check-item">
-              <input type="checkbox" name="duracionAnuncio" value="60" data-dias="60" data-precio="18" data-label="60 días - S/ 18">
-              <span>60 días - S/ 18</span>
-            </label>
-            <label class="blz-check-item">
-              <input type="checkbox" name="duracionAnuncio" value="150" data-dias="150" data-precio="35" data-label="150 días - S/ 35">
-              <span>150 días - S/ 35</span>
-            </label>
-          </div>
-        </div>
+						<!-- Panel desplegable oculto por defecto -->
+						<div class="blz-bordered-box blz-grid-2 blz-duration-panel" id="panelDuracion" hidden>
+							<label class="blz-check-item">
+								<input type="checkbox" name="duracionAnuncio" value="7" data-dias="7" data-precio="0"
+									data-label="7 días (Gratis)" checked>
+								<span>7 días (Gratis)</span>
+							</label>
+							<label class="blz-check-item">
+								<input type="checkbox" name="duracionAnuncio" value="30" data-dias="30" data-precio="10"
+									data-label="30 días - S/ 10">
+								<span>30 días - S/ 10</span>
+							</label>
+							<label class="blz-check-item">
+								<input type="checkbox" name="duracionAnuncio" value="60" data-dias="60" data-precio="18"
+									data-label="60 días - S/ 18">
+								<span>60 días - S/ 18</span>
+							</label>
+							<label class="blz-check-item">
+								<input type="checkbox" name="duracionAnuncio" value="150" data-dias="150"
+									data-precio="35" data-label="150 días - S/ 35">
+								<span>150 días - S/ 35</span>
+							</label>
+						</div>
+					</div>
 
-        <!-- Honeypot anti-bots -->
-        <input type="text" id="gonzalo" name="website" autocomplete="off" tabindex="-1" class="blz-honeypot">
+					<!-- Honeypot anti-bots -->
+					<input type="text" id="gonzalo" name="website" autocomplete="off" tabindex="-1"
+						class="blz-honeypot">
 
-        <!-- Botón principal -->
-        <button type="button" id="btnPublicarMini" class="blz-btn-publicar">
-          Publicar gratis
-        </button>
+					<!-- Botón principal -->
+					<button type="button" id="btnPublicarMini" class="blz-btn-publicar">
+						Publicar gratis
+					</button>
 
-      </div>
-    </div>
-  </div>
-</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
 
 
@@ -245,7 +252,7 @@
 						<!-- TÍTULO -->
 						<p data-aos="fade-right" data-aos-once="true" data-aos-delay="1100"
 							class="titulo-hero text-5xl font-bold leading-tight text-darken">
-							<span class="text-yellow-500">Ahorra tiempo y dinero.</span> Encuentra tus servicios o
+							<!--<span class="text-yellow-500">Ahorra tiempo y dinero.</span>--> Encuentra servicios o
 							publícalos aquí
 						</p>
 					</div>
@@ -265,10 +272,14 @@
 				<!--este es la curva del hero-->
 			</div>
 
-			<section>
-				<div id="contenedor-banners" class="banners-wrap container" aria-label="Categorías de Enlaza2">
+			<section class="blz-categorias-section">
+				<div class="blz-categorias-header container">
+					<h3>Explora las categorías de enlaza2.pe</h3>
 				</div>
+				<!-- Tu JS inyectará aquí comercioActual + categorias -->
+				<div id="contenedor-banners" class="banners-wrap container" aria-label="Categorías de Enlaza2"></div>
 			</section>
+
 		</section>
 
 
@@ -278,13 +289,14 @@
 
 			<!-- SUBCATEGORIAS (Tu HTML intacto) -->
 			<section id="resultados-bar" class="resultados-bar container" style="display:none;">
+
+
+				<div id="subcategorias-container" class="blz-badges-wrap"></div>
 				<div class="resultados-bar-header">
 					<h3 id="titulo-resultados"></h3>
 				</div>
-
-				<div id="subcategorias-container" class="blz-badges-wrap"></div>
-
-				<div id="ubicaciones-bar" class="ubicaciones-bar" style="display:none; margin-top: 8px;text-align: center;">
+				<div id="ubicaciones-bar" class="ubicaciones-bar"
+					style="display:none; margin-top: 8px;text-align: center;">
 					<div class="blz-ubi-input-wrap" id="btn-abrir-modal-ubi">
 						<input type="text" id="input-ubicacion-display" class="blz-ubi-input"
 							value="Selecciona ubicación" readonly aria-label="Filtrar por ubicación">
@@ -409,7 +421,7 @@
 
 		</div>
 	</div>
- 
+
 	<script src="qrcode.min.js"></script>
 	<script src="app.js"></script>
 

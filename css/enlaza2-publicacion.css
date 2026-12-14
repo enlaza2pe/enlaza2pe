@@ -371,7 +371,7 @@
 .blz-bordered-box {
   border: 1px solid #d8dfe0;
   border-radius: 12px;
-  padding: 14px;
+  padding: 10px;
   background-color: #ffffff;
 }
 
@@ -397,9 +397,9 @@
 .blz-check-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
-  font-size: 13.5px;
+  font-size: 13px;
   color: #1f2937;
   user-select: none;
   margin: 0;
@@ -1222,19 +1222,33 @@
   }
 
   .blz-publicar-wrapper {
-    padding: 15px 0 25px;
+    padding: 8px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .blz-publicar-card {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 18px 14px;
+    padding: 16px 12px;
+    border-radius: 12px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
-    .blz-grid-3 {
-    grid-template-columns: repeat(2, 1fr);
+   /* Si está dentro del panel móvil del tema, quita bordes dobles */
+  .site-mobile-menu-body .blz-publicar-wrapper {
+    padding: 0;
   }
-  
+
+  .site-mobile-menu-body .blz-publicar-card {
+    box-shadow: none;
+    border: none;
+    padding: 8px 4px;
+  }
+
+  .blz-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
   .blz-main-card {
     flex-direction: column;
     padding: 15px;
